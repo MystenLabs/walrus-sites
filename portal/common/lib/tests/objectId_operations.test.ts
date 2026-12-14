@@ -45,3 +45,17 @@ describe("HEXtoBase36 and Base36toHex", () => {
         });
     });
 });
+
+// Gateways such as eth.limo build the `{base36}.{host}` hostname from the raw 32-byte object ID
+// with `base-x`, which keeps leading zero bytes as leading `0`s. A numeric (BigInt) conversion
+// would drop them and break about 1 in 256 object IDs.
+describe("Base36 hostnames for 32-byte object IDs", () => {
+    test("keeps leading zero bytes", () => {
+        const leadingZeroObjectId =
+            "0x00005ac988828a0c9842d91e6d5bdd9552ec9fcdddf11c56bf82dff6d5566685";
+        const encoded = HEXtoBase36(leadingZeroObjectId);
+        expect(encoded.startsWith("00")).toBe(true);
+        expect(Base36toHex(encoded)).toBe(leadingZeroObjectId);
+        expect(subdomainToObjectId(encoded)).toBe(leadingZeroObjectId);
+    });
+});
