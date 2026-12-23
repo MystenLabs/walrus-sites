@@ -207,30 +207,10 @@ async fn deploy_and_destroy_site_with_1001_files() -> anyhow::Result<()> {
     // Step 4: Verify the site no longer exists
     println!("Step 5: Verifying the site no longer exists...");
 
-    // Try to get the site object - it should be deleted
-    let site_result = cluster
-        .client
-        .read_api()
-        .get_object_with_options(
-            site_id,
-            sui_sdk::rpc_types::SuiObjectDataOptions::new().with_content(),
-        )
-        .await?;
-
-    // The object should either not exist or be marked as deleted
-    match &site_result.data {
-        None => {
-            println!("Site object no longer exists (None) - verification passed");
-        }
-        Some(obj) => {
-            // Check if the object is deleted
-            assert!(
-                obj.content.is_none(),
-                "Site object should have no content after destroy"
-            );
-            println!("Site object is deleted - verification passed");
-        }
-    }
+    assert!(
+        !cluster.object_exists(site_id).await?,
+        "Site object should not exist after destroy"
+    );
 
     // Verify that resources no longer exist
     let resources_after_destroy = cluster.site_resources(site_id).await?;

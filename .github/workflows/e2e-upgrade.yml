@@ -187,9 +187,15 @@ jobs:
           # Remove existing testnet entry so publish doesn't refuse
           sed -i '/^\[published\.testnet\]/,/^\[/{ /^\[published\.testnet\]/d; /^\[/!d; }' \
             worktrees/main/move/walrus_site/Published.toml
+          # Skip the creation of the Display object in `init`: since Sui v1.84, the framework aborts
+          # when a Display V1 object is created, so the package cannot be published as is.
+          sed -i \
+            -e '/^    let d = init_site_display(&publisher, ctx);$/d' \
+            -e '/^    transfer::public_transfer(d, ctx.sender());$/d' \
+            worktrees/main/move/walrus_site/sources/site.move
           echo "Publishing walrus_site package from main..."
           PUBLISH_OUTPUT=$(MVR_FALLBACK_NETWORK=testnet sui client publish \
-            --gas-budget 500000000 --json \
+            --gas-budget 1500000000 --json \
             worktrees/main/move/walrus_site) || {
             echo "$PUBLISH_OUTPUT"
             exit 1
@@ -298,7 +304,7 @@ jobs:
         run: |
           UPGRADE_OUTPUT=$(MVR_FALLBACK_NETWORK=testnet sui client upgrade \
             --upgrade-capability ${{ steps.publish-pkg.outputs.upgrade_cap }} \
-            --gas-budget 500000000 \
+            --gas-budget 1500000000 \
             --json \
             move/walrus_site) || {
             echo "$UPGRADE_OUTPUT"

@@ -6,11 +6,10 @@
 //! This module provides functions for estimating costs without actually executing
 //! operations, used in dry-run mode
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use bcs;
 use itertools::Itertools;
 use serde::Serialize;
-use sui_sdk::rpc_types::SuiTransactionBlockEffectsAPI;
 use sui_types::{base_types::ObjectID, id::UID, transaction::CallArg};
 use walrus_sdk::sui::utils::price_for_encoded_length;
 
@@ -166,10 +165,10 @@ impl Estimator {
         let gas_ref = site_manager.gas_coin_ref().await?;
 
         // Dry run initial PTB
-        let initial_response = site_manager
+        let initial_gas = site_manager
             .dry_run_ptb(initial_ptb.clone(), gas_ref)
-            .await?;
-        let initial_gas = initial_response.effects.gas_cost_summary().net_gas_usage() as u64;
+            .await?
+            .net_gas_usage() as u64;
         display::header("Sui gas estimates");
         display::info(format!(
             "Initial PTB gas cost: {} MIST ({:.3} SUI) ({} commands)",
@@ -236,25 +235,17 @@ impl Estimator {
 
         for (i, ptb) in remaining_ptbs.iter().enumerate() {
             let gas_ref = site_manager.gas_coin_ref().await?;
-            let response = site_manager.dry_run_ptb(ptb.clone(), gas_ref).await?;
-
-            // If dev_inspect failed, bail early with an error
-            if let Some(ref error) = response.error {
-                display::error(format!(
-                    "DevInspect failed for resource PTB {}/{}: {}",
-                    i + 1,
-                    remaining_ptbs.len(),
-                    error
-                ));
-                return Err(anyhow::anyhow!(
-                    "Gas estimation failed due to devInspect error on PTB {}/{}: {}",
-                    i + 1,
-                    remaining_ptbs.len(),
-                    error
-                ));
-            }
-
-            let gas_cost = response.effects.gas_cost_summary().net_gas_usage() as u64;
+            let gas_cost = site_manager
+                .dry_run_ptb(ptb.clone(), gas_ref)
+                .await
+                .with_context(|| {
+                    format!(
+                        "gas estimation failed on PTB {}/{}",
+                        i + 1,
+                        remaining_ptbs.len()
+                    )
+                })?
+                .net_gas_usage() as u64;
             total_gas += gas_cost;
 
             display::info(format!(
