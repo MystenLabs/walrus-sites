@@ -4,62 +4,13 @@
 //! Walrus Sites contract bindings. Provides an interface for looking up contract function, modules,
 //! and type names.
 
-use anyhow::Context;
-use sui_sdk::{
-    rpc_types::{SuiObjectDataOptions, SuiObjectResponse},
-    SuiClient,
-};
 pub use walrus_sdk::sui::contracts::{
     AssociatedContractStruct,
     FunctionTag,
     StructTag,
     TypeOriginMap,
 };
-use walrus_sdk::ObjectID;
 pub use walrus_sui::contract_ident;
-
-pub async fn get_sui_object<U>(sui_client: &SuiClient, object_id: ObjectID) -> anyhow::Result<U>
-where
-    U: AssociatedContractStruct,
-{
-    let start = std::time::Instant::now();
-    get_sui_object_from_object_response(
-        &sui_client
-            .read_api()
-            .get_object_with_options(
-                object_id,
-                SuiObjectDataOptions::new().with_bcs().with_type(),
-            )
-            .await?,
-    )
-    .inspect(|_| {
-        tracing::debug!(
-            %object_id,
-            elapsed = ?start.elapsed(),
-            "got sui object",
-        )
-    })
-}
-
-pub fn get_sui_object_from_object_response<U>(
-    object_response: &SuiObjectResponse,
-) -> anyhow::Result<U>
-where
-    U: AssociatedContractStruct,
-{
-    U::try_from_object_data(
-        object_response
-            .data
-            .as_ref()
-            .context("response does not contain object data")?,
-    )
-    .with_context(|| {
-        format!(
-            "could not convert object to expected type {}",
-            U::CONTRACT_STRUCT
-        )
-    })
-}
 
 pub mod site {
     walrus_sui::contract_ident!(struct site::Site);

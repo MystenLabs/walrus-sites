@@ -8,10 +8,7 @@ use std::{cell::Cell, path::PathBuf};
 use move_core_types::language_storage::StructTag;
 use rand::rngs::OsRng;
 use sui_config::{node::RunWithRange, Config as _};
-use sui_sdk::{
-    sui_client_config::{SuiClientConfig, SuiEnv},
-    SuiClientBuilder,
-};
+use sui_sdk::sui_client_config::{SuiClientConfig, SuiEnv};
 use sui_types::{
     base_types::{ObjectID, ObjectRef},
     programmable_transaction_builder::ProgrammableTransactionBuilder,
@@ -176,22 +173,13 @@ async fn test_site_manager_cache_protects_against_stale_fullnode() {
     );
 
     // Step 3 & 4: Get coin from stale fullnode - should return old version (V0)
-    let stale_client = SuiClientBuilder::default()
-        .build(&stale_fullnode.rpc_url)
+    let stale_gas_ref = stale_fullnode
+        .grpc_client
+        .clone()
+        .get_object(initial_gas_ref.0)
         .await
-        .unwrap();
-
-    let stale_coins = stale_client
-        .coin_read_api()
-        .get_coins(address, None, None, None)
-        .await
-        .unwrap();
-    let stale_coin = stale_coins
-        .data
-        .iter()
-        .find(|c| c.coin_object_id == initial_gas_ref.0)
-        .unwrap();
-    let stale_gas_ref = stale_coin.object_ref();
+        .unwrap()
+        .compute_object_reference();
 
     // Step 5: Verify stale fullnode returns old version, cache has new version
     assert_eq!(

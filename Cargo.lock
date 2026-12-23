@@ -35,7 +35,7 @@ version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
 dependencies = [
- "crypto-common 0.1.7",
+ "crypto-common",
  "generic-array",
 ]
 
@@ -175,7 +175,7 @@ dependencies = [
 [[package]]
 name = "anemo"
 version = "0.0.0"
-source = "git+https://github.com/mystenlabs/anemo.git?rev=68adc31d4ea1f4573f08c2c75317fcb205b823de#68adc31d4ea1f4573f08c2c75317fcb205b823de"
+source = "git+https://github.com/mystenlabs/anemo.git?rev=845a9b5aab1f8b78fb67c0e8e1998cb2e6a4d72e#845a9b5aab1f8b78fb67c0e8e1998cb2e6a4d72e"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -201,7 +201,7 @@ dependencies = [
  "tap",
  "thiserror 1.0.69",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tower 0.4.13",
  "tracing",
  "x509-parser 0.17.0",
@@ -210,7 +210,7 @@ dependencies = [
 [[package]]
 name = "anemo-build"
 version = "0.0.0"
-source = "git+https://github.com/mystenlabs/anemo.git?rev=68adc31d4ea1f4573f08c2c75317fcb205b823de#68adc31d4ea1f4573f08c2c75317fcb205b823de"
+source = "git+https://github.com/mystenlabs/anemo.git?rev=845a9b5aab1f8b78fb67c0e8e1998cb2e6a4d72e#845a9b5aab1f8b78fb67c0e8e1998cb2e6a4d72e"
 dependencies = [
  "prettyplease",
  "proc-macro2",
@@ -221,7 +221,7 @@ dependencies = [
 [[package]]
 name = "anemo-tower"
 version = "0.0.0"
-source = "git+https://github.com/mystenlabs/anemo.git?rev=68adc31d4ea1f4573f08c2c75317fcb205b823de#68adc31d4ea1f4573f08c2c75317fcb205b823de"
+source = "git+https://github.com/mystenlabs/anemo.git?rev=845a9b5aab1f8b78fb67c0e8e1998cb2e6a4d72e#845a9b5aab1f8b78fb67c0e8e1998cb2e6a4d72e"
 dependencies = [
  "anemo",
  "bytes",
@@ -677,12 +677,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "async_once"
-version = "0.2.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2ce4f10ea3abcd6617873bae9f91d1c5332b4a778bd9ce34d0cd517474c1de82"
-
-[[package]]
 name = "atomic-time"
 version = "0.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -935,41 +929,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
-name = "base64-url"
-version = "2.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fb9fb9fb058cc3063b5fc88d9a21eefa2735871498a04e1650da76ed511c8569"
-dependencies = [
- "base64 0.21.7",
-]
-
-[[package]]
 name = "base64ct"
 version = "1.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
-
-[[package]]
-name = "bb8"
-version = "0.9.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "457d7ed3f888dfd2c7af56d4975cade43c622f74bdcddfed6d4352f57acc6310"
-dependencies = [
- "futures-util",
- "parking_lot 0.12.5",
- "portable-atomic",
- "tokio",
-]
-
-[[package]]
-name = "bcder"
-version = "0.7.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b593e5aeaf7992d388c08a9831c921cd703718064b3e50ba8e6d666d6cf86ca7"
-dependencies = [
- "bytes",
- "smallvec",
-]
 
 [[package]]
 name = "bcs"
@@ -1045,8 +1008,8 @@ checksum = "230c5f1ca6a325a32553f8640d31ac9b49f2411e901e427570154868b46da4f7"
 
 [[package]]
 name = "bin-version"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "const-str 0.5.7",
  "git-version",
@@ -1082,31 +1045,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "bindgen"
-version = "0.72.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "993776b509cfb49c750f11b8f07a46fa23e0a1386ffc01fb1e7d343efc387895"
-dependencies = [
- "bitflags 2.11.1",
- "cexpr",
- "clang-sys",
- "itertools 0.13.0",
- "proc-macro2",
- "quote",
- "regex",
- "rustc-hash 2.1.2",
- "shlex",
- "syn 2.0.117",
-]
-
-[[package]]
 name = "bip32"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b30ed1d6f8437a487a266c8293aeb95b61a23261273e3e02912cdb8b68bf798b"
 dependencies = [
  "bs58 0.4.0",
- "hmac 0.12.1",
+ "hmac",
  "k256 0.11.6",
  "once_cell",
  "pbkdf2",
@@ -1243,15 +1188,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
 dependencies = [
  "generic-array",
-]
-
-[[package]]
-name = "block-buffer"
-version = "0.12.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-dependencies = [
- "hybrid-array",
 ]
 
 [[package]]
@@ -1437,44 +1373,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cached"
-version = "0.43.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc2fafddf188d13788e7099295a59b99e99b2148ab2195cae454e754cc099925"
-dependencies = [
- "async-trait",
- "async_once",
- "cached_proc_macro",
- "cached_proc_macro_types",
- "futures",
- "hashbrown 0.13.2",
- "instant",
- "lazy_static",
- "once_cell",
- "thiserror 1.0.69",
- "tokio",
-]
-
-[[package]]
-name = "cached_proc_macro"
-version = "0.16.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e10ca87c81aaa3a949dbbe2b5e6c2c45dbc94ba4897e45ea31ff9ec5087be3dc"
-dependencies = [
- "cached_proc_macro_types",
- "darling 0.14.4",
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
-name = "cached_proc_macro_types"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ade8366b8bd5ba243f0a58f036cc0ca8a2f069cff1a2351ef1cac6b083e16fc0"
-
-[[package]]
 name = "camino"
 version = "1.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1500,12 +1398,6 @@ dependencies = [
  "libc",
  "shlex",
 ]
-
-[[package]]
-name = "cesu8"
-version = "1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6d43a04d8753f35258c91f8ec639f792891f748a1edbd759cf1dcea3382ad83c"
 
 [[package]]
 name = "cexpr"
@@ -1547,8 +1439,8 @@ dependencies = [
 
 [[package]]
 name = "checkpoint-downloader"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -1562,9 +1454,9 @@ dependencies = [
  "sui-rpc-api",
  "sui-types",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tracing",
- "typed-store 1.58.1",
+ "typed-store 1.62.0",
  "walrus-sui",
  "walrus-utils",
 ]
@@ -1616,7 +1508,7 @@ version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
 dependencies = [
- "crypto-common 0.1.7",
+ "crypto-common",
  "inout",
 ]
 
@@ -1700,12 +1592,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cmov"
-version = "0.5.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
-
-[[package]]
 name = "cmp_any"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1760,17 +1646,7 @@ version = "3.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "faf9468729b8cbcea668e36183cb69d317348c2e08e994829fb56ebfdfbaac34"
 dependencies = [
- "windows-sys 0.48.0",
-]
-
-[[package]]
-name = "combine"
-version = "4.6.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ba5a308b75df32fe02788e748662718f03fde005016435c444eea572398219fd"
-dependencies = [
- "bytes",
- "memchr",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1783,8 +1659,8 @@ dependencies = [
  "compression-core",
  "flate2",
  "memchr",
- "zstd",
- "zstd-safe",
+ "zstd 0.13.3",
+ "zstd-safe 7.2.4",
 ]
 
 [[package]]
@@ -1805,9 +1681,9 @@ dependencies = [
 [[package]]
 name = "consensus-config"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "mysten-network",
  "rand 0.8.6",
  "serde",
@@ -1817,7 +1693,7 @@ dependencies = [
 [[package]]
 name = "consensus-core"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "arc-swap",
@@ -1831,7 +1707,7 @@ dependencies = [
  "dashmap 5.5.3",
  "enum_dispatch",
  "eyre",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "futures",
  "http",
  "itertools 0.13.0",
@@ -1857,8 +1733,8 @@ dependencies = [
  "thiserror 1.0.69",
  "tokio",
  "tokio-stream",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
- "tonic 0.14.6",
+ "tokio-util 0.7.18",
+ "tonic 0.14.11",
  "tonic-build",
  "tonic-prost",
  "tonic-rustls",
@@ -1871,11 +1747,11 @@ dependencies = [
 [[package]]
 name = "consensus-types"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "base64 0.21.7",
  "consensus-config",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "serde",
 ]
 
@@ -1960,12 +1836,6 @@ name = "const-oid"
 version = "0.9.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2459377285ad874054d797f3ccebf984978aa39129f6eafde5cdc8315b612f8"
-
-[[package]]
-name = "const-oid"
-version = "0.10.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 
 [[package]]
 name = "const-str"
@@ -2207,15 +2077,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "crypto-common"
-version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
-dependencies = [
- "hybrid-array",
-]
-
-[[package]]
 name = "csv"
 version = "1.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2253,15 +2114,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0369ee1ad671834580515889b80f2ea915f23b8be8d0daa4bbaf2ac5c7590835"
 dependencies = [
  "cipher",
-]
-
-[[package]]
-name = "ctutils"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7d5515a3834141de9eafb9717ad39eea8247b5674e6066c404e8c4b365d2a29e"
-dependencies = [
- "cmov",
 ]
 
 [[package]]
@@ -2319,16 +2171,6 @@ dependencies = [
 
 [[package]]
 name = "darling"
-version = "0.21.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9cdf337090841a411e2a7f3deb9187445851f91b309c0c0a29e05f74a00a48c0"
-dependencies = [
- "darling_core 0.21.3",
- "darling_macro 0.21.3",
-]
-
-[[package]]
-name = "darling"
 version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "25ae13da2f202d56bd7f91c25fba009e7717a1e4a1cc98a76d844b65ae912e9d"
@@ -2353,20 +2195,6 @@ dependencies = [
 
 [[package]]
 name = "darling_core"
-version = "0.21.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1247195ecd7e3c85f83c8d2a366e4210d588e802133e1e355180a9870b517ea4"
-dependencies = [
- "fnv",
- "ident_case",
- "proc-macro2",
- "quote",
- "strsim 0.11.1",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "darling_core"
 version = "0.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9865a50f7c335f53564bb694ef660825eb8610e0a53d3e11bf1b0d3df31e03b0"
@@ -2387,17 +2215,6 @@ dependencies = [
  "darling_core 0.14.4",
  "quote",
  "syn 1.0.109",
-]
-
-[[package]]
-name = "darling_macro"
-version = "0.21.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d38308df82d1080de0afee5d069fa14b0326a88c14f15c5ccda35b4a6c414c81"
-dependencies = [
- "darling_core 0.21.3",
- "quote",
- "syn 2.0.117",
 ]
 
 [[package]]
@@ -2461,7 +2278,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ccc2776f0c61eca1ca32528f85548abd1a4be8fb53d1b21c013e4f18da1e7090"
 dependencies = [
  "data-encoding",
- "syn 1.0.109",
+ "syn 2.0.117",
 ]
 
 [[package]]
@@ -2481,7 +2298,7 @@ version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f1a467a65c5e759bce6e65eaf91cc29f466cdc57cb65777bd646872a8a1fd4de"
 dependencies = [
- "const-oid 0.9.6",
+ "const-oid",
  "pem-rfc7468 0.6.0",
  "zeroize",
 ]
@@ -2492,7 +2309,7 @@ version = "0.7.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7c1832837b905bbfb5101e07cc24c8deddf52f93225eee6ead5f4d63d53ddcb"
 dependencies = [
- "const-oid 0.9.6",
+ "const-oid",
  "der_derive",
  "flagset",
  "pem-rfc7468 0.7.0",
@@ -2539,17 +2356,6 @@ name = "derivative"
 version = "2.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fcc3dd5e9e9c0b295d6e1e4d811fb6f157d5ffd784b8d202fc62eac8035a770b"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
-name = "derive-syn-parse"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e79116f119dd1dba1abf1f3405f03b9b0e79a27a3883864bfebded8a3dc768cd"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2616,68 +2422,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "diesel"
-version = "2.3.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29fe29a87fb84c631ffb3ba21798c4b1f3a964701ba78f0dce4bf8668562ec88"
-dependencies = [
- "bitflags 2.11.1",
- "byteorder",
- "chrono",
- "diesel_derives",
- "downcast-rs 2.0.2",
- "itoa",
-]
-
-[[package]]
-name = "diesel-async"
-version = "0.9.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd39af30158d444884f166fe4c58f35dc40ad71ad017bb59408a3448526ff4bd"
-dependencies = [
- "bb8",
- "diesel",
- "futures-core",
- "futures-util",
- "pin-project-lite",
- "tokio",
- "tokio-postgres",
-]
-
-[[package]]
-name = "diesel_derives"
-version = "2.3.9"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1817b7f4279b947fc4cafddec12b0e5f8727141706561ce3ac94a60bddd1cf5"
-dependencies = [
- "diesel_table_macro_syntax",
- "dsl_auto_type",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "diesel_migrations"
-version = "2.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28d0f4a98124ba6d4ca75da535f65984badec16a003b6e2f94a01e31a79490b8"
-dependencies = [
- "diesel",
- "migrations_internals",
- "migrations_macros",
-]
-
-[[package]]
-name = "diesel_table_macro_syntax"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe2444076b48641147115697648dc743c2c00b61adade0f01ce67133c7babe8c"
-dependencies = [
- "syn 2.0.117",
-]
-
-[[package]]
 name = "diff"
 version = "0.1.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2714,21 +2458,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
  "block-buffer 0.10.4",
- "const-oid 0.9.6",
- "crypto-common 0.1.7",
+ "const-oid",
+ "crypto-common",
  "subtle",
-]
-
-[[package]]
-name = "digest"
-version = "0.11.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
-dependencies = [
- "block-buffer 0.12.1",
- "const-oid 0.10.2",
- "crypto-common 0.2.2",
- "ctutils",
 ]
 
 [[package]]
@@ -2805,26 +2537,6 @@ name = "downcast-rs"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2"
-
-[[package]]
-name = "downcast-rs"
-version = "2.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "117240f60069e65410b3ae1bb213295bd828f707b5bec6596a1afc8793ce0cbc"
-
-[[package]]
-name = "dsl_auto_type"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd122633e4bef06db27737f21d3738fb89c8f6d5360d6d9d7635dda142a7757e"
-dependencies = [
- "darling 0.21.3",
- "either",
- "heck 0.5.0",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
 
 [[package]]
 name = "dunce"
@@ -3003,7 +2715,7 @@ checksum = "c34f04666d835ff5d62e058c3995147c06f42fe86ff053337632bca83e42702d"
 [[package]]
 name = "enum-compat-util"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "serde_yaml 0.8.26",
 ]
@@ -3061,7 +2773,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3117,12 +2829,6 @@ dependencies = [
  "log",
  "rand 0.7.3",
 ]
-
-[[package]]
-name = "fallible-iterator"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4443176a9f2c162692bd3d352d745ef9413eec5782a80d8fd6f8a1ac692a07f7"
 
 [[package]]
 name = "fastbloom"
@@ -3246,8 +2952,8 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto"
-version = "0.1.11"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=076bf5ad8cea140dc7cf5c5861c24a36acdf64ce#076bf5ad8cea140dc7cf5c5861c24a36acdf64ce"
+version = "0.1.12"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "aes",
  "aes-gcm",
@@ -3275,7 +2981,7 @@ dependencies = [
  "ecdsa 0.16.9",
  "ed25519-consensus",
  "elliptic-curve 0.13.8",
- "fastcrypto-derive 0.1.4",
+ "fastcrypto-derive 0.1.5",
  "generic-array",
  "hex",
  "hex-literal",
@@ -3303,7 +3009,6 @@ dependencies = [
  "static_assertions",
  "thiserror 1.0.69",
  "tokio",
- "tracing",
  "typenum",
  "x509-parser 0.17.0",
  "zeroize",
@@ -3329,23 +3034,41 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-derive"
-version = "0.1.4"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=076bf5ad8cea140dc7cf5c5861c24a36acdf64ce#076bf5ad8cea140dc7cf5c5861c24a36acdf64ce"
+version = "0.1.5"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "quote",
- "syn 1.0.109",
+ "syn 2.0.117",
 ]
 
 [[package]]
-name = "fastcrypto-tbls"
+name = "fastcrypto-pq"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=076bf5ad8cea140dc7cf5c5861c24a36acdf64ce#076bf5ad8cea140dc7cf5c5861c24a36acdf64ce"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
+dependencies = [
+ "bincode",
+ "digest 0.10.7",
+ "fastcrypto 0.1.12",
+ "fastcrypto-derive 0.1.5",
+ "mysten-mldsa-native-rs",
+ "once_cell",
+ "rand 0.8.6",
+ "serde",
+ "sha2 0.10.9",
+ "zeroize",
+]
+
+[[package]]
+name = "fastcrypto-threshold"
+version = "0.1.1"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "bcs",
  "digest 0.10.7",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
+ "fastcrypto-derive 0.1.5",
  "hex",
- "itertools 0.10.5",
+ "itertools 0.12.1",
  "rand 0.8.6",
  "reed-solomon-erasure",
  "serde",
@@ -3358,11 +3081,11 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-vdf"
-version = "0.1.0"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=076bf5ad8cea140dc7cf5c5861c24a36acdf64ce#076bf5ad8cea140dc7cf5c5861c24a36acdf64ce"
+version = "0.1.1"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "bcs",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "lazy_static",
  "num-bigint 0.4.6",
  "num-integer",
@@ -3375,8 +3098,8 @@ dependencies = [
 
 [[package]]
 name = "fastcrypto-zkp"
-version = "0.1.4"
-source = "git+https://github.com/MystenLabs/fastcrypto?rev=076bf5ad8cea140dc7cf5c5861c24a36acdf64ce#076bf5ad8cea140dc7cf5c5861c24a36acdf64ce"
+version = "0.1.5"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d79dac236671980f20308b621b15264a4fa2ec16#d79dac236671980f20308b621b15264a4fa2ec16"
 dependencies = [
  "ark-bn254",
  "ark-ec",
@@ -3388,7 +3111,7 @@ dependencies = [
  "bcs",
  "byte-slice-cast",
  "derive_more 0.99.20",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "ff 0.13.1",
  "imbl",
  "itertools 0.12.1",
@@ -3904,7 +3627,7 @@ dependencies = [
  "indexmap 2.14.0",
  "slab",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tracing",
 ]
 
@@ -4062,7 +3785,7 @@ version = "0.12.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7b5f8eb2ad728638ea2c7d47a21db23b7b58a72ed6a38256b8a1849f15fbbdf7"
 dependencies = [
- "hmac 0.12.1",
+ "hmac",
 ]
 
 [[package]]
@@ -4072,15 +3795,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6c49c37c09c17a53d937dfbb742eb3a961d65a994e6bcdcf37e7399d0cc8ab5e"
 dependencies = [
  "digest 0.10.7",
-]
-
-[[package]]
-name = "hmac"
-version = "0.13.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
-dependencies = [
- "digest 0.11.3",
 ]
 
 [[package]]
@@ -4167,19 +3881,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "135b12329e5e3ce057a9f972339ea52bc954fe1e9358ef27f95e89716fbc5424"
 
 [[package]]
-name = "hybrid-array"
-version = "0.4.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "818356c5132c1fede50f837ca96afbe78ff42413047f4abb886217845e1b6c8c"
-dependencies = [
- "typenum",
-]
-
-[[package]]
 name = "hyper"
-version = "1.12.0"
+version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2c3e324da4c95177d6291d4c8730197c0d1822f8a9766814a4a44fa5ab797c9c"
+checksum = "0b4103e2402359816f712c8d94e2258d6a1af36030e67bdec27448b22526eb0c"
 dependencies = [
  "atomic-waker",
  "bytes",
@@ -4206,13 +3911,12 @@ dependencies = [
  "http",
  "hyper",
  "hyper-util",
- "log",
  "rustls",
  "rustls-native-certs",
  "tokio",
  "tokio-rustls",
  "tower-service",
- "webpki-roots 1.0.7",
+ "webpki-roots",
 ]
 
 [[package]]
@@ -4245,7 +3949,7 @@ dependencies = [
  "libc",
  "percent-encoding",
  "pin-project-lite",
- "socket2 0.5.10",
+ "socket2 0.6.3",
  "tokio",
  "tower-service",
  "tracing",
@@ -4590,7 +4294,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
 dependencies = [
  "hermit-abi",
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4642,50 +4346,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
-name = "jni"
-version = "0.21.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1a87aa2bb7d2af34197c04845522473242e1aa17c12f4935d5856491a7fb8c97"
-dependencies = [
- "cesu8",
- "cfg-if",
- "combine",
- "jni-sys 0.3.1",
- "log",
- "thiserror 1.0.69",
- "walkdir",
- "windows-sys 0.45.0",
-]
-
-[[package]]
-name = "jni-sys"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "41a652e1f9b6e0275df1f15b32661cf0d4b78d4d87ddec5e0c3c20f097433258"
-dependencies = [
- "jni-sys 0.4.1",
-]
-
-[[package]]
-name = "jni-sys"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2"
-dependencies = [
- "jni-sys-macros",
-]
-
-[[package]]
-name = "jni-sys-macros"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264"
-dependencies = [
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
 name = "jobserver"
 version = "0.1.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4719,168 +4379,13 @@ dependencies = [
 [[package]]
 name = "jsonrpc"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "serde",
  "serde_json",
  "thiserror 1.0.69",
  "tokio",
  "tracing",
-]
-
-[[package]]
-name = "jsonrpsee"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e281ae70cc3b98dac15fced3366a880949e65fc66e345ce857a5682d152f3e62"
-dependencies = [
- "jsonrpsee-core",
- "jsonrpsee-http-client",
- "jsonrpsee-proc-macros",
- "jsonrpsee-server",
- "jsonrpsee-types",
- "jsonrpsee-ws-client",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "jsonrpsee-client-transport"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc4280b709ac3bb5e16cf3bad5056a0ec8df55fa89edfe996361219aadc2c7ea"
-dependencies = [
- "base64 0.22.1",
- "futures-util",
- "http",
- "jsonrpsee-core",
- "pin-project",
- "rustls",
- "rustls-pki-types",
- "rustls-platform-verifier",
- "soketto",
- "thiserror 1.0.69",
- "tokio",
- "tokio-rustls",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "jsonrpsee-core"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "348ee569eaed52926b5e740aae20863762b16596476e943c9e415a6479021622"
-dependencies = [
- "async-trait",
- "bytes",
- "futures-timer",
- "futures-util",
- "http",
- "http-body",
- "http-body-util",
- "jsonrpsee-types",
- "parking_lot 0.12.5",
- "pin-project",
- "rand 0.8.6",
- "rustc-hash 2.1.2",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
- "tokio",
- "tokio-stream",
- "tracing",
-]
-
-[[package]]
-name = "jsonrpsee-http-client"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f50c389d6e6a52eb7c3548a6600c90cf74d9b71cb5912209833f00a5479e9a01"
-dependencies = [
- "async-trait",
- "base64 0.22.1",
- "http-body",
- "hyper",
- "hyper-rustls",
- "hyper-util",
- "jsonrpsee-core",
- "jsonrpsee-types",
- "rustls",
- "rustls-platform-verifier",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
- "tokio",
- "tower 0.4.13",
- "tracing",
- "url",
-]
-
-[[package]]
-name = "jsonrpsee-proc-macros"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7398cddf5013cca4702862a2692b66c48a3bd6cf6ec681a47453c93d63cf8de5"
-dependencies = [
- "heck 0.5.0",
- "proc-macro-crate 3.5.0",
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
-name = "jsonrpsee-server"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "21429bcdda37dcf2d43b68621b994adede0e28061f816b038b0f18c70c143d51"
-dependencies = [
- "futures-util",
- "http",
- "http-body",
- "http-body-util",
- "hyper",
- "hyper-util",
- "jsonrpsee-core",
- "jsonrpsee-types",
- "pin-project",
- "route-recognizer",
- "serde",
- "serde_json",
- "soketto",
- "thiserror 1.0.69",
- "tokio",
- "tokio-stream",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
- "tower 0.4.13",
- "tracing",
-]
-
-[[package]]
-name = "jsonrpsee-types"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0f05e0028e55b15dbd2107163b3c744cd3bb4474f193f95d9708acbf5677e44"
-dependencies = [
- "http",
- "serde",
- "serde_json",
- "thiserror 1.0.69",
-]
-
-[[package]]
-name = "jsonrpsee-ws-client"
-version = "0.24.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "78fc744f17e7926d57f478cf9ca6e1ee5d8332bf0514860b1a3cdf1742e614cc"
-dependencies = [
- "http",
- "jsonrpsee-client-transport",
- "jsonrpsee-core",
- "jsonrpsee-types",
- "url",
 ]
 
 [[package]]
@@ -4892,7 +4397,7 @@ dependencies = [
  "base64 0.22.1",
  "ed25519-dalek",
  "getrandom 0.2.17",
- "hmac 0.12.1",
+ "hmac",
  "js-sys",
  "p256",
  "p384",
@@ -5095,10 +4600,7 @@ version = "0.1.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e02f3bb43d335493c96bf3fd3a321600bf6bd07ed34bc64118e9293bdffea46c"
 dependencies = [
- "bitflags 2.11.1",
  "libc",
- "plain",
- "redox_syscall 0.7.5",
 ]
 
 [[package]]
@@ -5107,14 +4609,13 @@ version = "0.16.0+8.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce3d60bc059831dc1c83903fb45c103f75db65c5a7bf22272764d9cc683e348c"
 dependencies = [
- "bindgen 0.69.5",
+ "bindgen",
  "bzip2-sys",
  "cc",
  "glob",
  "libc",
  "libz-sys",
  "lz4-sys",
- "tikv-jemalloc-sys",
  "zstd-sys",
 ]
 
@@ -5366,16 +4867,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "md-5"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98"
-dependencies = [
- "cfg-if",
- "digest 0.11.3",
-]
-
-[[package]]
 name = "memchr"
 version = "2.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5422,27 +4913,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.117",
-]
-
-[[package]]
-name = "migrations_internals"
-version = "2.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36c791ecdf977c99f45f23280405d7723727470f6689a5e6dbf513ac547ae10d"
-dependencies = [
- "serde",
- "toml 0.9.12+spec-1.1.0",
-]
-
-[[package]]
-name = "migrations_macros"
-version = "2.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36fc5ac76be324cfd2d3f2cf0fdf5d5d3c4f14ed8aaebadb09e304ba42282703"
-dependencies = [
- "migrations_internals",
- "proc-macro2",
- "quote",
 ]
 
 [[package]]
@@ -5550,12 +5020,12 @@ dependencies = [
 [[package]]
 name = "move-abstract-interpreter"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 
 [[package]]
 name = "move-abstract-interpreter-v2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-binary-format",
 ]
@@ -5563,17 +5033,22 @@ dependencies = [
 [[package]]
 name = "move-abstract-interpreter-v3"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
+
+[[package]]
+name = "move-abstract-interpreter-v4"
+version = "0.1.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 
 [[package]]
 name = "move-abstract-stack"
 version = "0.0.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 
 [[package]]
 name = "move-binary-format"
 version = "0.0.3"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "enum-compat-util",
@@ -5589,12 +5064,12 @@ dependencies = [
 [[package]]
 name = "move-borrow-graph"
 version = "0.0.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 
 [[package]]
 name = "move-bytecode-source-map"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5610,7 +5085,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-utils"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "indexmap 2.14.0",
@@ -5623,7 +5098,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-interpreter",
  "move-abstract-stack",
@@ -5640,7 +5115,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-meter"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-binary-format",
  "move-core-types",
@@ -5650,7 +5125,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-v0"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-interpreter-v2",
  "move-abstract-stack",
@@ -5665,7 +5140,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-v1"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-interpreter-v2",
  "move-abstract-stack",
@@ -5680,7 +5155,7 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-v2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-interpreter-v2",
  "move-abstract-stack",
@@ -5695,7 +5170,24 @@ dependencies = [
 [[package]]
 name = "move-bytecode-verifier-v3"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
+dependencies = [
+ "move-abstract-interpreter",
+ "move-abstract-stack",
+ "move-binary-format",
+ "move-borrow-graph",
+ "move-bytecode-verifier-meter",
+ "move-core-types",
+ "move-regex-borrow-graph",
+ "move-vm-config",
+ "petgraph 0.8.3",
+ "serde",
+]
+
+[[package]]
+name = "move-bytecode-verifier-v4"
+version = "0.1.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-interpreter",
  "move-abstract-stack",
@@ -5712,13 +5204,14 @@ dependencies = [
 [[package]]
 name = "move-command-line-common"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
  "dirs-next",
  "hex",
  "insta",
+ "libc",
  "move-binary-format",
  "move-core-types",
  "move-symbol-pool",
@@ -5727,12 +5220,13 @@ dependencies = [
  "sha2 0.9.9",
  "vfs",
  "walkdir",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
 name = "move-compiler"
 version = "0.0.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5768,7 +5262,7 @@ dependencies = [
 [[package]]
 name = "move-core-types"
 version = "0.0.4"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5790,7 +5284,7 @@ dependencies = [
 [[package]]
 name = "move-coverage"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -5816,7 +5310,7 @@ dependencies = [
 [[package]]
 name = "move-disassembler"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "clap",
@@ -5836,7 +5330,7 @@ dependencies = [
 [[package]]
 name = "move-docgen"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "clap",
@@ -5855,7 +5349,7 @@ dependencies = [
 [[package]]
 name = "move-ir-to-bytecode"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "codespan-reporting",
@@ -5873,7 +5367,7 @@ dependencies = [
 [[package]]
 name = "move-ir-to-bytecode-syntax"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "hex",
@@ -5886,7 +5380,7 @@ dependencies = [
 [[package]]
 name = "move-ir-types"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "hex",
  "move-command-line-common",
@@ -5898,7 +5392,7 @@ dependencies = [
 [[package]]
 name = "move-model-2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "indexmap 2.14.0",
@@ -5915,42 +5409,7 @@ dependencies = [
 [[package]]
 name = "move-package"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "anyhow",
- "clap",
- "colored 2.2.0",
- "dunce",
- "itertools 0.10.5",
- "move-binary-format",
- "move-bytecode-source-map",
- "move-bytecode-utils",
- "move-command-line-common",
- "move-compiler",
- "move-core-types",
- "move-disassembler",
- "move-docgen",
- "move-model-2",
- "move-symbol-pool",
- "named-lock",
- "petgraph 0.8.3",
- "regex",
- "serde",
- "serde_yaml 0.8.26",
- "sha2 0.9.9",
- "tempfile",
- "toml 0.5.11",
- "toml_edit 0.22.27",
- "treeline",
- "vfs",
- "walkdir",
- "whoami",
-]
-
-[[package]]
-name = "move-package-alt"
-version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "append-only-vec",
@@ -5976,12 +5435,12 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
- "serde_spanned 0.6.9",
+ "serde_spanned",
  "sha2 0.9.9",
  "tempfile",
  "thiserror 1.0.69",
  "tokio",
- "toml 0.5.11",
+ "toml",
  "toml_edit 0.22.27",
  "tracing",
  "tracing-subscriber",
@@ -5989,9 +5448,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "move-package-alt-compilation"
+name = "move-package-compilation"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "clap",
@@ -6006,7 +5465,7 @@ dependencies = [
  "move-disassembler",
  "move-docgen",
  "move-model-2",
- "move-package-alt",
+ "move-package",
  "move-symbol-pool",
  "serde",
  "serde_yaml 0.8.26",
@@ -6018,7 +5477,7 @@ dependencies = [
 [[package]]
 name = "move-proc-macros"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "enum-compat-util",
  "quote",
@@ -6028,7 +5487,7 @@ dependencies = [
 [[package]]
 name = "move-regex-borrow-graph"
 version = "0.0.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "indexmap 2.14.0",
  "move-binary-format",
@@ -6040,7 +5499,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives-v0"
 version = "0.1.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -6055,7 +5514,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives-v1"
 version = "0.1.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -6070,7 +5529,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives-v2"
 version = "0.1.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -6085,7 +5544,7 @@ dependencies = [
 [[package]]
 name = "move-stdlib-natives-v3"
 version = "0.1.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "hex",
  "move-binary-format",
@@ -6100,7 +5559,7 @@ dependencies = [
 [[package]]
 name = "move-symbol-pool"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "phf",
  "serde",
@@ -6109,19 +5568,19 @@ dependencies = [
 [[package]]
 name = "move-trace-format"
 version = "0.0.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-binary-format",
  "move-core-types",
  "serde",
  "serde_json",
- "zstd",
+ "zstd 0.14.5",
 ]
 
 [[package]]
 name = "move-vm-config"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-binary-format",
 ]
@@ -6129,7 +5588,7 @@ dependencies = [
 [[package]]
 name = "move-vm-profiler"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-trace-format",
  "move-vm-config",
@@ -6141,7 +5600,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -6170,7 +5629,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime-v0"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "better_any",
  "fail",
@@ -6188,7 +5647,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime-v1"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "better_any",
  "fail",
@@ -6206,7 +5665,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime-v2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "better_any",
  "fail",
@@ -6224,7 +5683,7 @@ dependencies = [
 [[package]]
 name = "move-vm-runtime-v3"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "better_any",
  "fail",
@@ -6240,9 +5699,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "move-vm-runtime-v4"
+version = "0.1.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
+dependencies = [
+ "anyhow",
+ "bcs",
+ "better_any",
+ "bumpalo",
+ "dashmap 6.2.1",
+ "fail",
+ "hex",
+ "indexmap 2.14.0",
+ "lasso",
+ "move-abstract-interpreter",
+ "move-binary-format",
+ "move-bytecode-verifier-v4",
+ "move-core-types",
+ "move-trace-format",
+ "move-vm-config",
+ "parking_lot 0.11.2",
+ "quick_cache",
+ "serde",
+ "sha2 0.9.9",
+ "sha3 0.9.1",
+ "smallvec",
+ "tracing",
+]
+
+[[package]]
 name = "move-vm-types-v0"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6254,7 +5742,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types-v1"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6266,7 +5754,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types-v2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6278,7 +5766,7 @@ dependencies = [
 [[package]]
 name = "move-vm-types-v3"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -6290,14 +5778,14 @@ dependencies = [
 [[package]]
 name = "msim"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=6b8e1e8cdce408e73d46538773fc85a56c082db7#6b8e1e8cdce408e73d46538773fc85a56c082db7"
+source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=e8545529dffab9388ffa5624fa1baf5be9b8a3e9#e8545529dffab9388ffa5624fa1baf5be9b8a3e9"
 dependencies = [
  "ahash 0.7.8",
  "async-task",
  "bincode",
  "bytes",
  "cc",
- "downcast-rs 1.2.1",
+ "downcast-rs",
  "erasable",
  "futures",
  "lazy_static",
@@ -6310,8 +5798,8 @@ dependencies = [
  "serde",
  "socket2 0.4.10",
  "tap",
- "tokio-util 0.7.18 (git+https://github.com/MystenLabs/tokio-msim-fork.git?rev=e8ce7593bfbfbbd7c7ee8671faecb062a8966b2d)",
- "toml 0.5.11",
+ "tokio-util 0.7.20",
+ "toml",
  "tracing",
  "tracing-subscriber",
 ]
@@ -6319,7 +5807,7 @@ dependencies = [
 [[package]]
 name = "msim-macros"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=6b8e1e8cdce408e73d46538773fc85a56c082db7#6b8e1e8cdce408e73d46538773fc85a56c082db7"
+source = "git+https://github.com/MystenLabs/mysten-sim.git?rev=e8545529dffab9388ffa5624fa1baf5be9b8a3e9#e8545529dffab9388ffa5624fa1baf5be9b8a3e9"
 dependencies = [
  "darling 0.14.4",
  "proc-macro2",
@@ -6393,7 +5881,7 @@ checksum = "1d87ecb2933e8aeadb3e3a02b828fed80a7528047e68b4f424523a0981a3a084"
 [[package]]
 name = "mysten-common"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "antithesis_sdk",
  "either",
@@ -6416,7 +5904,7 @@ dependencies = [
 [[package]]
 name = "mysten-metrics"
 version = "0.7.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "async-trait",
  "axum 0.8.9",
@@ -6435,9 +5923,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mysten-mldsa-native-rs"
+version = "0.2.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "517f745c19cba9e36fd2a98051ceecce73a0c4c1d16d4124b3813e23246f5323"
+dependencies = [
+ "cc",
+ "cpufeatures 0.2.17",
+ "zeroize",
+]
+
+[[package]]
 name = "mysten-network"
 version = "0.2.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "anemo-tower",
@@ -6467,7 +5966,7 @@ dependencies = [
  "sui-macros",
  "tokio",
  "tokio-rustls",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tower 0.5.3",
  "tower-http",
  "tracing",
@@ -6476,7 +5975,7 @@ dependencies = [
 [[package]]
 name = "mysten-service"
 version = "0.0.1"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "axum 0.8.9",
@@ -6494,20 +5993,6 @@ name = "naive-timer"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "034a0ad7deebf0c2abcf2435950a6666c3c15ea9d8fad0c0f48efa8a7f843fed"
-
-[[package]]
-name = "named-lock"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "40a3eb6b7c682b65d1f631ec3176829d72ab450b3aacdd3f719bf220822e59ac"
-dependencies = [
- "libc",
- "once_cell",
- "parking_lot 0.12.5",
- "thiserror 1.0.69",
- "widestring",
- "winapi",
-]
 
 [[package]]
 name = "neptune"
@@ -6636,7 +6121,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6894,7 +6379,7 @@ dependencies = [
  "humantime",
  "hyper",
  "itertools 0.14.0",
- "md-5 0.10.6",
+ "md-5",
  "parking_lot 0.12.5",
  "percent-encoding",
  "quick-xml 0.39.4",
@@ -7028,7 +6513,7 @@ dependencies = [
  "reqwest",
  "thiserror 2.0.18",
  "tokio",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tracing",
 ]
 
@@ -7059,7 +6544,7 @@ dependencies = [
  "prost 0.14.3",
  "serde",
  "serde_json",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tonic-prost",
 ]
 
@@ -7309,7 +6794,7 @@ dependencies = [
  "coset",
  "data-encoding",
  "getrandom 0.2.17",
- "hmac 0.12.1",
+ "hmac",
  "indexmap 2.14.0",
  "rand 0.8.6",
  "serde",
@@ -7532,12 +7017,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "19f132c84eca552bf34cab8ec81f1c1dcc229b811638f9d283dceabe58c5569e"
 
 [[package]]
-name = "plain"
-version = "0.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
-
-[[package]]
 name = "polyval"
 version = "0.6.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7554,35 +7033,6 @@ name = "portable-atomic"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c33a9471896f1c69cecef8d20cbe2f7accd12527ce60845ff44c153bb2a21b49"
-
-[[package]]
-name = "postgres-protocol"
-version = "0.6.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08808e3c483c46e999108051c78334f473d5adb59d78bb80a1268c7e6aa6c514"
-dependencies = [
- "base64 0.22.1",
- "byteorder",
- "bytes",
- "fallible-iterator",
- "hmac 0.13.0",
- "md-5 0.11.0",
- "memchr",
- "rand 0.10.1",
- "sha2 0.11.0",
- "stringprep",
-]
-
-[[package]]
-name = "postgres-types"
-version = "0.2.14"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "851ca9db4932932d69f3ea811b1abe63087a0f740a47692619dd40d4899b68be"
-dependencies = [
- "bytes",
- "fallible-iterator",
- "postgres-protocol",
-]
 
 [[package]]
 name = "potential_utf"
@@ -7792,7 +7242,7 @@ dependencies = [
 [[package]]
 name = "prometheus-closure-metric"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "prometheus",
@@ -7854,7 +7304,7 @@ version = "0.14.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "343d3bd7056eda839b03204e68deff7d1b13aba7af2b2fd16890697274262ee7"
 dependencies = [
- "heck 0.4.1",
+ "heck 0.5.0",
  "itertools 0.14.0",
  "log",
  "multimap",
@@ -8050,7 +7500,7 @@ dependencies = [
  "quinn-udp",
  "rustc-hash 2.1.2",
  "rustls",
- "socket2 0.5.10",
+ "socket2 0.6.3",
  "thiserror 2.0.18",
  "tokio",
  "tracing",
@@ -8088,7 +7538,7 @@ dependencies = [
  "cfg_aliases 0.2.1",
  "libc",
  "once_cell",
- "socket2 0.5.10",
+ "socket2 0.6.3",
  "tracing",
  "windows-sys 0.59.0",
 ]
@@ -8349,8 +7799,8 @@ dependencies = [
 
 [[package]]
 name = "real_tokio"
-version = "1.52.1"
-source = "git+https://github.com/MystenLabs/tokio-msim-fork.git?rev=e8ce7593bfbfbbd7c7ee8671faecb062a8966b2d#e8ce7593bfbfbbd7c7ee8671faecb062a8966b2d"
+version = "1.54.1"
+source = "git+https://github.com/MystenLabs/tokio-msim-fork.git?rev=e17da0621796211fb005b56b620ee209cd44e23e#e17da0621796211fb005b56b620ee209cd44e23e"
 dependencies = [
  "bytes",
  "libc",
@@ -8382,15 +7832,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "redox_syscall"
-version = "0.7.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4666a1a60d8412eab19d94f6d13dcc9cea0a5ef4fdf6a5db306537413c661b1b"
-dependencies = [
- "bitflags 2.11.1",
-]
-
-[[package]]
 name = "redox_users"
 version = "0.4.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8409,7 +7850,6 @@ checksum = "7263373d500d4d4f505d43a2a662d475a894aa94503a1ee28e9188b5f3960d4f"
 dependencies = [
  "libm",
  "lru 0.7.8",
- "parking_lot 0.11.2",
  "smallvec",
  "spin",
 ]
@@ -8513,7 +7953,7 @@ dependencies = [
  "sync_wrapper",
  "tokio",
  "tokio-rustls",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tower 0.5.3",
  "tower-http",
  "tower-service",
@@ -8522,7 +7962,7 @@ dependencies = [
  "wasm-bindgen-futures",
  "wasm-streams",
  "web-sys",
- "webpki-roots 1.0.7",
+ "webpki-roots",
 ]
 
 [[package]]
@@ -8532,7 +7972,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7743f17af12fa0b03b803ba12cd6a8d9483a587e89c69445e3909655c0b9fabb"
 dependencies = [
  "crypto-bigint 0.4.9",
- "hmac 0.12.1",
+ "hmac",
  "zeroize",
 ]
 
@@ -8542,7 +7982,7 @@ version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8dd2a808d456c4a54e300a23e9f5a67e122c3024119acbfd73e3bf664491cb2"
 dependencies = [
- "hmac 0.12.1",
+ "hmac",
  "subtle",
 ]
 
@@ -8590,12 +8030,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "route-recognizer"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "afab94fb28594581f62d981211a9a4d53cc8130bbcbbb89a0440d9b8e81a7746"
-
-[[package]]
 name = "rsa"
 version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8622,7 +8056,7 @@ version = "0.9.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b8573f03f5883dcaebdfcf4725caa1ecb9c15b2ef50c43a07b816e06799bb12d"
 dependencies = [
- "const-oid 0.9.6",
+ "const-oid",
  "digest 0.10.7",
  "num-bigint-dig",
  "num-integer",
@@ -8693,7 +8127,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8741,33 +8175,6 @@ dependencies = [
  "web-time",
  "zeroize",
 ]
-
-[[package]]
-name = "rustls-platform-verifier"
-version = "0.5.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "19787cda76408ec5404443dc8b31795c87cd8fec49762dc75fa727740d34acc1"
-dependencies = [
- "core-foundation",
- "core-foundation-sys",
- "jni",
- "log",
- "once_cell",
- "rustls",
- "rustls-native-certs",
- "rustls-platform-verifier-android",
- "rustls-webpki",
- "security-framework",
- "security-framework-sys",
- "webpki-root-certs 0.26.11",
- "windows-sys 0.59.0",
-]
-
-[[package]]
-name = "rustls-platform-verifier-android"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f"
 
 [[package]]
 name = "rustls-webpki"
@@ -9192,15 +8599,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_spanned"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6662b5879511e06e8999a8a235d848113e942c9124f211511b16466ee2995f26"
-dependencies = [
- "serde_core",
-]
-
-[[package]]
 name = "serde_test"
 version = "1.0.177"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9314,17 +8712,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "sha2"
-version = "0.11.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "446ba717509524cb3f22f17ecc096f10f4822d76ab5c0b9822c5f9c284e825f4"
-dependencies = [
- "cfg-if",
- "cpufeatures 0.3.0",
- "digest 0.11.3",
-]
-
-[[package]]
 name = "sha3"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9358,11 +8745,11 @@ dependencies = [
 [[package]]
 name = "shared-crypto"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "eyre",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "serde",
  "serde_repr",
 ]
@@ -9498,7 +8885,7 @@ dependencies = [
  "humantime",
  "itertools 0.14.0",
  "move-core-types",
- "move-package-alt",
+ "move-package",
  "notify",
  "prettytable",
  "prometheus",
@@ -9519,10 +8906,10 @@ dependencies = [
  "test-cluster",
  "thiserror 2.0.18",
  "tokio",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tracing",
  "tracing-subscriber",
- "typed-store 1.58.1",
+ "typed-store 1.62.0",
  "walrus-sdk",
  "walrus-service",
  "walrus-sui",
@@ -9566,7 +8953,7 @@ version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c1c97747dbf44bb1ca44a561ece23508e99cb592e862f22222dcf42f51d1e451"
 dependencies = [
- "heck 0.4.1",
+ "heck 0.5.0",
  "proc-macro2",
  "quote",
  "syn 2.0.117",
@@ -9606,22 +8993,6 @@ checksum = "3a766e1110788c36f4fa1c2b71b387a7815aa65f88ce0229841826633d93723e"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "soketto"
-version = "0.8.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e859df029d160cb88608f5d7df7fb4753fd20fdfb4de5644f3d8b8440841721"
-dependencies = [
- "base64 0.22.1",
- "bytes",
- "futures",
- "http",
- "httparse",
- "log",
- "rand 0.8.6",
- "sha1",
 ]
 
 [[package]]
@@ -9787,17 +9158,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "stringprep"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b4df3d392d81bd458a8a621b8bffbd2302a12ffe288a9d931670948749463b1"
-dependencies = [
- "unicode-bidi",
- "unicode-normalization",
- "unicode-properties",
-]
-
-[[package]]
 name = "strsim"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9867,11 +9227,12 @@ checksum = "734676eb262c623cec13c3155096e08d1f8f29adce39ba17948b18dad1e54142"
 [[package]]
 name = "sui-adapter-latest"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
  "either",
+ "fastcrypto 0.1.12",
  "indexmap 2.14.0",
  "leb128",
  "move-binary-format",
@@ -9902,7 +9263,7 @@ dependencies = [
 [[package]]
 name = "sui-adapter-v0"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -9930,7 +9291,7 @@ dependencies = [
 [[package]]
 name = "sui-adapter-v1"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -9957,7 +9318,7 @@ dependencies = [
 [[package]]
 name = "sui-adapter-v2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -9984,7 +9345,7 @@ dependencies = [
 [[package]]
 name = "sui-adapter-v3"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -10017,9 +9378,45 @@ dependencies = [
 ]
 
 [[package]]
+name = "sui-adapter-v4"
+version = "0.1.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
+dependencies = [
+ "anyhow",
+ "bcs",
+ "either",
+ "fastcrypto 0.1.12",
+ "indexmap 2.14.0",
+ "leb128",
+ "move-binary-format",
+ "move-bytecode-utils",
+ "move-bytecode-verifier-meter",
+ "move-bytecode-verifier-v4",
+ "move-core-types",
+ "move-regex-borrow-graph",
+ "move-trace-format",
+ "move-vm-config",
+ "move-vm-profiler",
+ "move-vm-runtime-v4",
+ "mysten-common",
+ "mysten-metrics",
+ "nonempty",
+ "parking_lot 0.12.5",
+ "quick_cache",
+ "serde",
+ "serde_json",
+ "sui-macros",
+ "sui-move-natives-v4",
+ "sui-protocol-config",
+ "sui-types",
+ "sui-verifier-v4",
+ "tracing",
+]
+
+[[package]]
 name = "sui-authority-aggregation"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "futures",
  "mysten-metrics",
@@ -10031,7 +9428,7 @@ dependencies = [
 [[package]]
 name = "sui-config"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "anyhow",
@@ -10040,7 +9437,7 @@ dependencies = [
  "consensus-config",
  "csv",
  "dirs",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "move-vm-config",
  "mysten-common",
  "nonzero_ext",
@@ -10062,8 +9459,8 @@ dependencies = [
 
 [[package]]
 name = "sui-consistent-store"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10071,7 +9468,7 @@ dependencies = [
  "bcs",
  "bytes",
  "clap",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "futures",
  "integer-encoding 3.0.4",
  "object_store 0.13.2",
@@ -10093,13 +9490,13 @@ dependencies = [
  "tokio-stream",
  "tracing",
  "url",
- "zstd",
+ "zstd 0.13.3",
 ]
 
 [[package]]
 name = "sui-core"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "antithesis_sdk",
@@ -10120,8 +9517,8 @@ dependencies = [
  "either",
  "enum_dispatch",
  "eyre",
- "fastcrypto 0.1.11",
- "fastcrypto-tbls",
+ "fastcrypto 0.1.12",
+ "fastcrypto-threshold",
  "fastcrypto-zkp",
  "futures",
  "governor",
@@ -10168,9 +9565,9 @@ dependencies = [
  "sui-framework",
  "sui-genesis-builder",
  "sui-indexer-alt-framework",
- "sui-json-rpc-types",
  "sui-macros",
  "sui-network",
+ "sui-package-resolver",
  "sui-protocol-config",
  "sui-rpc",
  "sui-rpc-store",
@@ -10187,17 +9584,17 @@ dependencies = [
  "thiserror 1.0.69",
  "tokio",
  "tokio-stream",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tracing",
  "twox-hash 1.6.3",
  "typed-store 0.4.0",
- "zstd",
+ "zstd 0.13.3",
 ]
 
 [[package]]
 name = "sui-crypto"
-version = "0.4.0"
-source = "git+https://github.com/MystenLabs/sui-rust-sdk.git?rev=788907487b40bc341bd90ee26428c4098fc1e515#788907487b40bc341bd90ee26428c4098fc1e515"
+version = "0.5.0"
+source = "git+https://github.com/MystenLabs/sui-rust-sdk.git?rev=e0130f12015041c2ae15cd57443fbee141d789e9#e0130f12015041c2ae15cd57443fbee141d789e9"
 dependencies = [
  "ark-bn254",
  "ark-ff",
@@ -10210,6 +9607,7 @@ dependencies = [
  "ed25519-dalek",
  "itertools 0.14.0",
  "k256 0.13.4",
+ "mysten-mldsa-native-rs",
  "p256",
  "rand_core 0.6.4",
  "serde",
@@ -10222,8 +9620,8 @@ dependencies = [
 
 [[package]]
 name = "sui-display"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10246,7 +9644,7 @@ dependencies = [
 [[package]]
 name = "sui-enum-compat-util"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "serde_yaml 0.8.26",
 ]
@@ -10254,11 +9652,12 @@ dependencies = [
 [[package]]
 name = "sui-execution"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-interpreter",
  "move-abstract-interpreter-v2",
  "move-abstract-interpreter-v3",
+ "move-abstract-interpreter-v4",
  "move-binary-format",
  "move-bytecode-verifier",
  "move-bytecode-verifier-meter",
@@ -10266,6 +9665,7 @@ dependencies = [
  "move-bytecode-verifier-v1",
  "move-bytecode-verifier-v2",
  "move-bytecode-verifier-v3",
+ "move-bytecode-verifier-v4",
  "move-trace-format",
  "move-vm-config",
  "move-vm-runtime",
@@ -10273,6 +9673,7 @@ dependencies = [
  "move-vm-runtime-v1",
  "move-vm-runtime-v2",
  "move-vm-runtime-v3",
+ "move-vm-runtime-v4",
  "move-vm-types-v0",
  "move-vm-types-v1",
  "move-vm-types-v2",
@@ -10284,11 +9685,13 @@ dependencies = [
  "sui-adapter-v1",
  "sui-adapter-v2",
  "sui-adapter-v3",
+ "sui-adapter-v4",
  "sui-move-natives-latest",
  "sui-move-natives-v0",
  "sui-move-natives-v1",
  "sui-move-natives-v2",
  "sui-move-natives-v3",
+ "sui-move-natives-v4",
  "sui-protocol-config",
  "sui-types",
  "sui-verifier-latest",
@@ -10296,21 +9699,22 @@ dependencies = [
  "sui-verifier-v1",
  "sui-verifier-v2",
  "sui-verifier-v3",
+ "sui-verifier-v4",
  "tracing",
 ]
 
 [[package]]
 name = "sui-field-count"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "sui-field-count-derive",
 ]
 
 [[package]]
 name = "sui-field-count-derive"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "quote",
  "syn 1.0.109",
@@ -10319,7 +9723,7 @@ dependencies = [
 [[package]]
 name = "sui-framework"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "move-binary-format",
@@ -10331,8 +9735,8 @@ dependencies = [
 
 [[package]]
 name = "sui-framework-snapshot"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
@@ -10346,8 +9750,8 @@ dependencies = [
 
 [[package]]
 name = "sui-futures"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "futures",
@@ -10362,12 +9766,12 @@ dependencies = [
 [[package]]
 name = "sui-genesis-builder"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
  "camino",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "move-core-types",
  "mysten-common",
  "prometheus",
@@ -10404,15 +9808,15 @@ dependencies = [
  "socket2 0.6.3",
  "tokio",
  "tokio-rustls",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tower 0.5.3",
  "tracing",
 ]
 
 [[package]]
 name = "sui-indexer-alt-framework"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10444,17 +9848,17 @@ dependencies = [
  "thiserror 1.0.69",
  "tokio",
  "tokio-stream",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tower 0.5.3",
  "tracing",
  "url",
- "zstd",
+ "zstd 0.13.3",
 ]
 
 [[package]]
 name = "sui-indexer-alt-framework-store-traits"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10464,8 +9868,8 @@ dependencies = [
 
 [[package]]
 name = "sui-indexer-alt-metrics"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "axum 0.8.9",
@@ -10473,15 +9877,14 @@ dependencies = [
  "prometheus",
  "prometheus-closure-metric",
  "sui-futures",
- "sui-pg-db",
  "tokio",
  "tracing",
 ]
 
 [[package]]
 name = "sui-inverted-index"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -10497,11 +9900,11 @@ dependencies = [
 [[package]]
 name = "sui-json"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "move-binary-format",
  "move-bytecode-utils",
  "move-core-types",
@@ -10512,98 +9915,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "sui-json-rpc"
-version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "anyhow",
- "arc-swap",
- "async-trait",
- "axum 0.8.9",
- "backoff",
- "base64 0.21.7",
- "bcs",
- "cached",
- "eyre",
- "fastcrypto 0.1.11",
- "fastcrypto-zkp",
- "futures",
- "hyper",
- "imbl",
- "indexmap 2.14.0",
- "itertools 0.13.0",
- "jsonrpsee",
- "move-binary-format",
- "move-bytecode-utils",
- "move-core-types",
- "mysten-common",
- "mysten-metrics",
- "once_cell",
- "prometheus",
- "serde",
- "serde_json",
- "shared-crypto",
- "signature 1.6.4",
- "sui-config",
- "sui-core",
- "sui-display",
- "sui-json",
- "sui-json-rpc-api",
- "sui-json-rpc-types",
- "sui-name-service",
- "sui-open-rpc",
- "sui-protocol-config",
- "sui-storage",
- "sui-transaction-builder",
- "sui-types",
- "tap",
- "thiserror 1.0.69",
- "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
- "tower 0.5.3",
- "tower-http",
- "tracing",
- "typed-store-error",
-]
-
-[[package]]
-name = "sui-json-rpc-api"
-version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "anyhow",
- "fastcrypto 0.1.11",
- "jsonrpsee",
- "mysten-metrics",
- "once_cell",
- "prometheus",
- "sui-json",
- "sui-json-rpc-types",
- "sui-open-rpc",
- "sui-open-rpc-macros",
- "sui-types",
- "tap",
- "tracing",
-]
-
-[[package]]
 name = "sui-json-rpc-types"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
  "colored 2.2.0",
  "enum_dispatch",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "itertools 0.13.0",
  "json_to_table",
  "move-binary-format",
  "move-bytecode-utils",
  "move-command-line-common",
  "move-core-types",
- "move-disassembler",
- "move-ir-types",
  "mysten-common",
  "mysten-metrics",
  "nonempty",
@@ -10615,7 +9941,6 @@ dependencies = [
  "sui-json",
  "sui-macros",
  "sui-package-resolver",
- "sui-protocol-config",
  "sui-types",
  "tabled",
  "tracing",
@@ -10624,7 +9949,7 @@ dependencies = [
 [[package]]
 name = "sui-keys"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10632,7 +9957,8 @@ dependencies = [
  "bcs",
  "bip32",
  "colored 2.2.0",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
+ "fastcrypto-pq",
  "jsonrpc",
  "mockall",
  "mysten-common",
@@ -10652,7 +9978,7 @@ dependencies = [
 [[package]]
 name = "sui-macros"
 version = "0.7.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "futures",
  "once_cell",
@@ -10663,10 +9989,10 @@ dependencies = [
 [[package]]
 name = "sui-metrics-push-client"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "mysten-metrics",
  "prometheus",
  "reqwest",
@@ -10679,18 +10005,18 @@ dependencies = [
 
 [[package]]
 name = "sui-move-build"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "move-binary-format",
  "move-bytecode-utils",
  "move-bytecode-verifier",
  "move-compiler",
  "move-core-types",
- "move-package-alt",
- "move-package-alt-compilation",
+ "move-package",
+ "move-package-compilation",
  "move-symbol-pool",
  "mysten-common",
  "serde-reflection",
@@ -10706,11 +10032,11 @@ dependencies = [
 [[package]]
 name = "sui-move-natives-latest"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "fastcrypto-vdf",
  "fastcrypto-zkp",
  "indexmap 2.14.0",
@@ -10727,11 +10053,11 @@ dependencies = [
 [[package]]
 name = "sui-move-natives-v0"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -10748,11 +10074,11 @@ dependencies = [
 [[package]]
 name = "sui-move-natives-v1"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -10769,11 +10095,11 @@ dependencies = [
 [[package]]
 name = "sui-move-natives-v2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "fastcrypto-zkp",
  "indexmap 2.14.0",
  "move-binary-format",
@@ -10790,11 +10116,11 @@ dependencies = [
 [[package]]
 name = "sui-move-natives-v3"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "fastcrypto-vdf",
  "fastcrypto-zkp",
  "indexmap 2.14.0",
@@ -10811,9 +10137,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "sui-move-natives-v4"
+version = "0.1.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
+dependencies = [
+ "bcs",
+ "better_any",
+ "fastcrypto 0.1.12",
+ "fastcrypto-vdf",
+ "fastcrypto-zkp",
+ "indexmap 2.14.0",
+ "move-binary-format",
+ "move-core-types",
+ "move-vm-runtime-v4",
+ "rand 0.8.6",
+ "smallvec",
+ "sui-protocol-config",
+ "sui-types",
+ "tracing",
+]
+
+[[package]]
 name = "sui-name-service"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "move-core-types",
@@ -10825,7 +10172,7 @@ dependencies = [
 [[package]]
 name = "sui-network"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "anemo-build",
@@ -10836,8 +10183,8 @@ dependencies = [
  "bytes",
  "dashmap 5.5.3",
  "eyre",
- "fastcrypto 0.1.11",
- "fastcrypto-tbls",
+ "fastcrypto 0.1.12",
+ "fastcrypto-threshold",
  "futures",
  "governor",
  "h2",
@@ -10866,7 +10213,7 @@ dependencies = [
  "tap",
  "tokio",
  "tokio-rustls",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tonic-build",
  "tonic-health",
  "tonic-prost",
@@ -10874,13 +10221,13 @@ dependencies = [
  "tower-http",
  "tracing",
  "url",
- "zstd",
+ "zstd 0.13.3",
 ]
 
 [[package]]
 name = "sui-node"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "anemo-tower",
@@ -10894,7 +10241,7 @@ dependencies = [
  "clap",
  "consensus-config",
  "consensus-core",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "fastcrypto-zkp",
  "futures",
  "http",
@@ -10911,11 +10258,8 @@ dependencies = [
  "sui-config",
  "sui-core",
  "sui-http",
- "sui-json-rpc",
- "sui-json-rpc-api",
  "sui-macros",
  "sui-metrics-push-client",
- "sui-name-service",
  "sui-network",
  "sui-protocol-config",
  "sui-rpc-api",
@@ -10934,44 +10278,18 @@ dependencies = [
  "tower-http",
  "tracing",
  "typed-store 0.4.0",
- "url",
-]
-
-[[package]]
-name = "sui-open-rpc"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "bcs",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "versions",
-]
-
-[[package]]
-name = "sui-open-rpc-macros"
-version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "derive-syn-parse",
- "itertools 0.13.0",
- "proc-macro2",
- "quote",
- "syn 1.0.109",
- "unescape",
 ]
 
 [[package]]
 name = "sui-package-alt"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
  "indexmap 2.14.0",
  "move-compiler",
- "move-package-alt",
+ "move-package",
  "serde",
  "sui-package-management",
  "sui-protocol-config",
@@ -10983,11 +10301,12 @@ dependencies = [
 
 [[package]]
 name = "sui-package-management"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
- "sui-framework-snapshot",
+ "serde",
+ "serde_json",
  "sui-protocol-config",
  "sui-types",
  "thiserror 1.0.69",
@@ -10996,7 +10315,7 @@ dependencies = [
 [[package]]
 name = "sui-package-resolver"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "async-trait",
  "bcs",
@@ -11011,38 +10330,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "sui-pg-db"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "anyhow",
- "async-trait",
- "bb8",
- "chrono",
- "clap",
- "diesel",
- "diesel-async",
- "diesel_migrations",
- "futures",
- "prometheus",
- "rustls",
- "scoped-futures",
- "sui-field-count",
- "sui-indexer-alt-framework-store-traits",
- "sui-sql-macro",
- "tempfile",
- "tokio",
- "tokio-postgres",
- "tokio-postgres-rustls",
- "tracing",
- "url",
- "webpki-roots 0.26.11",
-]
-
-[[package]]
 name = "sui-proc-macros"
 version = "0.7.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "msim-macros",
  "proc-macro2",
@@ -11054,11 +10344,11 @@ dependencies = [
 [[package]]
 name = "sui-protocol-config"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "antithesis_sdk",
  "clap",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "move-binary-format",
  "move-core-types",
  "move-vm-config",
@@ -11076,7 +10366,7 @@ dependencies = [
 [[package]]
 name = "sui-protocol-config-macros"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -11085,15 +10375,17 @@ dependencies = [
 
 [[package]]
 name = "sui-rpc"
-version = "0.4.0"
-source = "git+https://github.com/MystenLabs/sui-rust-sdk.git?rev=788907487b40bc341bd90ee26428c4098fc1e515#788907487b40bc341bd90ee26428c4098fc1e515"
+version = "0.5.0"
+source = "git+https://github.com/MystenLabs/sui-rust-sdk.git?rev=e0130f12015041c2ae15cd57443fbee141d789e9#e0130f12015041c2ae15cd57443fbee141d789e9"
 dependencies = [
  "base64 0.22.1",
  "bcs",
  "bytes",
  "futures",
+ "h2",
  "http",
  "http-body",
+ "http-body-util",
  "hyper",
  "prost 0.14.3",
  "prost-types 0.14.3",
@@ -11103,7 +10395,7 @@ dependencies = [
  "sui-sdk-types",
  "tap",
  "tokio",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tonic-prost",
  "tower 0.5.3",
 ]
@@ -11111,7 +10403,7 @@ dependencies = [
 [[package]]
 name = "sui-rpc-api"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -11119,10 +10411,11 @@ dependencies = [
  "axum 0.8.9",
  "bcs",
  "bytes",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "futures",
  "http",
  "itertools 0.13.0",
+ "moka",
  "move-binary-format",
  "move-core-types",
  "mysten-common",
@@ -11144,15 +10437,14 @@ dependencies = [
  "sui-package-resolver",
  "sui-protocol-config",
  "sui-rpc",
- "sui-rpc-cursor",
  "sui-sdk-types",
  "sui-transaction-builder",
  "sui-transaction-checks",
  "sui-types",
  "tap",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
- "tonic 0.14.6",
+ "tokio-util 0.7.18",
+ "tonic 0.14.11",
  "tonic-health",
  "tonic-prost",
  "tonic-reflection",
@@ -11162,19 +10454,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "sui-rpc-cursor"
-version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "anyhow",
- "bytes",
- "prost 0.14.3",
-]
-
-[[package]]
 name = "sui-rpc-store"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -11189,11 +10471,9 @@ dependencies = [
  "rocksdb",
  "serde",
  "sui-consistent-store",
- "sui-execution",
  "sui-futures",
  "sui-indexer-alt-framework",
  "sui-inverted-index",
- "sui-protocol-config",
  "sui-types",
  "tokio",
  "tracing",
@@ -11202,44 +10482,30 @@ dependencies = [
 
 [[package]]
 name = "sui-sdk"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+version = "1.86.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
- "async-trait",
- "base64 0.21.7",
  "bcs",
- "fastcrypto 0.1.11",
  "futures",
- "futures-core",
- "jsonrpsee",
- "move-core-types",
- "mysten-common",
- "reqwest",
  "serde",
- "serde_json",
  "serde_with",
  "shared-crypto",
  "sui-config",
  "sui-crypto",
- "sui-json",
- "sui-json-rpc-api",
- "sui-json-rpc-types",
  "sui-keys",
  "sui-rpc",
  "sui-rpc-api",
  "sui-sdk-types",
- "sui-transaction-builder",
  "sui-types",
  "thiserror 1.0.69",
- "tokio",
  "tracing",
 ]
 
 [[package]]
 name = "sui-sdk-types"
-version = "0.4.0"
-source = "git+https://github.com/MystenLabs/sui-rust-sdk.git?rev=788907487b40bc341bd90ee26428c4098fc1e515#788907487b40bc341bd90ee26428c4098fc1e515"
+version = "0.5.0"
+source = "git+https://github.com/MystenLabs/sui-rust-sdk.git?rev=e0130f12015041c2ae15cd57443fbee141d789e9#e0130f12015041c2ae15cd57443fbee141d789e9"
 dependencies = [
  "base64ct",
  "bcs",
@@ -11260,21 +10526,18 @@ dependencies = [
 [[package]]
 name = "sui-simulator"
 version = "0.7.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "anemo-tower",
  "bcs",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "lru 0.18.5",
- "move-package-alt",
- "move-package-alt-compilation",
  "msim",
  "mysten-network",
  "rand 0.8.6",
  "serde",
  "sui-framework",
- "sui-move-build",
  "sui-types",
  "telemetry-subscribers",
  "tempfile",
@@ -11285,13 +10548,13 @@ dependencies = [
 [[package]]
 name = "sui-snapshot"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
  "byteorder",
  "bytes",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "futures",
  "indicatif",
  "integer-encoding 3.0.4",
@@ -11311,39 +10574,24 @@ dependencies = [
 ]
 
 [[package]]
-name = "sui-sql-macro"
-version = "1.81.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
-dependencies = [
- "quote",
- "syn 1.0.109",
- "thiserror 1.0.69",
-]
-
-[[package]]
 name = "sui-storage"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
  "backoff",
- "base64-url",
  "bcs",
  "byteorder",
  "bytes",
  "chrono",
- "clap",
  "eyre",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "futures",
- "hyper",
- "hyper-rustls",
  "indicatif",
  "integer-encoding 3.0.4",
  "itertools 0.13.0",
  "lru 0.18.5",
- "moka",
  "move-binary-format",
  "move-bytecode-utils",
  "move-core-types",
@@ -11360,24 +10608,21 @@ dependencies = [
  "serde",
  "serde_json",
  "sui-config",
- "sui-json-rpc-types",
  "sui-protocol-config",
  "sui-rpc",
  "sui-types",
- "tap",
- "telemetry-subscribers",
  "tempfile",
  "tokio",
  "tracing",
  "typed-store 0.4.0",
  "url",
- "zstd",
+ "zstd 0.13.3",
 ]
 
 [[package]]
 name = "sui-swarm"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "futures",
@@ -11404,13 +10649,13 @@ dependencies = [
 [[package]]
 name = "sui-swarm-config"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "anyhow",
  "bcs",
  "consensus-config",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "mysten-common",
  "prometheus",
  "rand 0.8.6",
@@ -11430,7 +10675,7 @@ dependencies = [
 [[package]]
 name = "sui-telemetry"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "reqwest",
  "serde",
@@ -11441,7 +10686,7 @@ dependencies = [
 [[package]]
 name = "sui-test-transaction-builder"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "bcs",
  "move-core-types",
@@ -11457,14 +10702,14 @@ dependencies = [
 [[package]]
 name = "sui-tls"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "arc-swap",
  "axum 0.8.9",
  "axum-server",
  "ed25519",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "pkcs8 0.10.2",
  "rcgen 0.13.2",
  "reqwest",
@@ -11479,7 +10724,7 @@ dependencies = [
 [[package]]
 name = "sui-transaction-builder"
 version = "0.0.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -11495,7 +10740,7 @@ dependencies = [
 [[package]]
 name = "sui-transaction-checks"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "fastcrypto-zkp",
  "sui-config",
@@ -11509,7 +10754,7 @@ dependencies = [
 [[package]]
 name = "sui-types"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anemo",
  "anyhow",
@@ -11522,13 +10767,15 @@ dependencies = [
  "bytes",
  "chrono",
  "ciborium",
+ "ciborium-ll",
  "consensus-config",
  "consensus-types",
  "derive_more 1.0.0",
  "enum_dispatch",
  "eyre",
- "fastcrypto 0.1.11",
- "fastcrypto-tbls",
+ "fastcrypto 0.1.12",
+ "fastcrypto-pq",
+ "fastcrypto-threshold",
  "fastcrypto-zkp",
  "imbl",
  "indexmap 2.14.0",
@@ -11575,7 +10822,7 @@ dependencies = [
  "sui-sdk-types",
  "tap",
  "thiserror 1.0.69",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tracing",
  "typed-store-error",
  "x509-parser 0.17.0",
@@ -11584,7 +10831,7 @@ dependencies = [
 [[package]]
 name = "sui-verifier-latest"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -11601,7 +10848,7 @@ dependencies = [
 [[package]]
 name = "sui-verifier-v0"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -11617,7 +10864,7 @@ dependencies = [
 [[package]]
 name = "sui-verifier-v1"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -11632,7 +10879,7 @@ dependencies = [
 [[package]]
 name = "sui-verifier-v2"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -11648,7 +10895,7 @@ dependencies = [
 [[package]]
 name = "sui-verifier-v3"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "move-abstract-stack",
  "move-binary-format",
@@ -11657,6 +10904,23 @@ dependencies = [
  "move-bytecode-verifier-v3",
  "move-core-types",
  "move-vm-config",
+ "sui-protocol-config",
+ "sui-types",
+]
+
+[[package]]
+name = "sui-verifier-v4"
+version = "0.1.0"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
+dependencies = [
+ "move-abstract-stack",
+ "move-binary-format",
+ "move-bytecode-utils",
+ "move-bytecode-verifier-meter",
+ "move-bytecode-verifier-v4",
+ "move-core-types",
+ "move-vm-config",
+ "mysten-common",
  "sui-protocol-config",
  "sui-types",
 ]
@@ -11762,7 +11026,7 @@ checksum = "55937e1799185b12863d447f42597ed69d9928686b8d88a1df17376a097d8369"
 [[package]]
 name = "telemetry-subscribers"
 version = "0.2.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "atomic_float",
  "bytes",
@@ -11797,7 +11061,7 @@ dependencies = [
  "getrandom 0.4.2",
  "once_cell",
  "rustix",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -11827,7 +11091,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "230a1b821ccbd75b185820a1f1ff7b14d21da1e442e22c0863ea5f08771a8874"
 dependencies = [
  "rustix",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -11839,14 +11103,13 @@ checksum = "8f50febec83f5ee1df3015341d8bd429f2d1cc62bcba7ea2076759d315084683"
 [[package]]
 name = "test-cluster"
 version = "0.1.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "bcs",
  "consensus-config",
  "fastcrypto-zkp",
  "futures",
- "jsonrpsee",
  "move-binary-format",
  "move-core-types",
  "mysten-common",
@@ -11855,7 +11118,6 @@ dependencies = [
  "sui-config",
  "sui-core",
  "sui-framework",
- "sui-json-rpc-types",
  "sui-keys",
  "sui-node",
  "sui-protocol-config",
@@ -11867,7 +11129,7 @@ dependencies = [
  "sui-test-transaction-builder",
  "sui-types",
  "tokio",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tracing",
 ]
 
@@ -11996,7 +11258,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "62cc94d358b5a1e84a5cb9109f559aa3c4d634d2b1b4de3d0fa4adc7c78e2861"
 dependencies = [
  "anyhow",
- "hmac 0.12.1",
+ "hmac",
  "once_cell",
  "pbkdf2",
  "rand 0.8.6",
@@ -12065,9 +11327,9 @@ dependencies = [
 
 [[package]]
 name = "tokio"
-version = "1.52.1"
+version = "1.54.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b67dee974fe86fd92cc45b7a95fdd2f99a36a6d7b0d431a231178d3d670bbcc6"
+checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
 dependencies = [
  "bytes",
  "libc",
@@ -12104,46 +11366,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tokio-postgres"
-version = "0.7.13"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c95d533c83082bb6490e0189acaa0bbeef9084e60471b696ca6988cd0541fb0"
-dependencies = [
- "async-trait",
- "byteorder",
- "bytes",
- "fallible-iterator",
- "futures-channel",
- "futures-util",
- "log",
- "parking_lot 0.12.5",
- "percent-encoding",
- "phf",
- "pin-project-lite",
- "postgres-protocol",
- "postgres-types",
- "rand 0.9.4",
- "socket2 0.5.10",
- "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
- "whoami",
-]
-
-[[package]]
-name = "tokio-postgres-rustls"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "04fb792ccd6bbcd4bba408eb8a292f70fc4a3589e5d793626f45190e6454b6ab"
-dependencies = [
- "ring",
- "rustls",
- "tokio",
- "tokio-postgres",
- "tokio-rustls",
- "x509-certificate",
-]
-
-[[package]]
 name = "tokio-rustls"
 version = "0.26.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12162,7 +11384,7 @@ dependencies = [
  "futures-core",
  "pin-project-lite",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
 ]
 
 [[package]]
@@ -12185,17 +11407,15 @@ checksum = "9ae9cec805b01e8fc3fd2fe289f89149a9b66dd16786abd8b19cfa7b48cb0098"
 dependencies = [
  "bytes",
  "futures-core",
- "futures-io",
  "futures-sink",
- "futures-util",
  "pin-project-lite",
  "tokio",
 ]
 
 [[package]]
 name = "tokio-util"
-version = "0.7.18"
-source = "git+https://github.com/MystenLabs/tokio-msim-fork.git?rev=e8ce7593bfbfbbd7c7ee8671faecb062a8966b2d#e8ce7593bfbfbbd7c7ee8671faecb062a8966b2d"
+version = "0.7.20"
+source = "git+https://github.com/MystenLabs/tokio-msim-fork.git?rev=e17da0621796211fb005b56b620ee209cd44e23e#e17da0621796211fb005b56b620ee209cd44e23e"
 dependencies = [
  "bytes",
  "futures-core",
@@ -12203,6 +11423,7 @@ dependencies = [
  "futures-sink",
  "futures-util",
  "hashbrown 0.15.5",
+ "libc",
  "pin-project-lite",
  "real_tokio",
  "slab",
@@ -12218,34 +11439,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "toml"
-version = "0.9.12+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cf92845e79fc2e2def6a5d828f0801e29a2f8acc037becc5ab08595c7d5e9863"
-dependencies = [
- "serde_core",
- "serde_spanned 1.1.1",
- "toml_datetime 0.7.5+spec-1.1.0",
- "toml_parser",
- "winnow 0.7.15",
-]
-
-[[package]]
 name = "toml_datetime"
 version = "0.6.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "22cddaf88f4fbc13c51aebbf5f8eceb5c7c5a9da2ac40a13519eb5b0a0e8f11c"
 dependencies = [
  "serde",
-]
-
-[[package]]
-name = "toml_datetime"
-version = "0.7.5+spec-1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "92e1cfed4a3038bc5a127e35a2d360f145e1f4b971b551a2ba5fd7aedf7e1347"
-dependencies = [
- "serde_core",
 ]
 
 [[package]]
@@ -12276,7 +11475,7 @@ checksum = "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a"
 dependencies = [
  "indexmap 2.14.0",
  "serde",
- "serde_spanned 0.6.9",
+ "serde_spanned",
  "toml_datetime 0.6.11",
  "toml_write",
  "winnow 0.7.15",
@@ -12341,9 +11540,9 @@ dependencies = [
 
 [[package]]
 name = "tonic"
-version = "0.14.6"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac2a5518c70fa84342385732db33fb3f44bc4cc748936eb5833d2df34d6445ef"
+checksum = "1dfb7aff91a5e87d127cd57d64b28c318ecce73f8c494cdfa3dede165eaa5064"
 dependencies = [
  "async-trait",
  "axum 0.8.9",
@@ -12363,19 +11562,20 @@ dependencies = [
  "tokio",
  "tokio-rustls",
  "tokio-stream",
+ "tokio-util 0.7.18",
  "tower 0.5.3",
  "tower-layer",
  "tower-service",
  "tracing",
- "webpki-roots 1.0.7",
- "zstd",
+ "webpki-roots",
+ "zstd 0.14.5",
 ]
 
 [[package]]
 name = "tonic-build"
-version = "0.14.6"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c68f61875ac5293cf72e6c8cf0158086428c82c37229e98c840878f1706b0322"
+checksum = "9f4e7394dec76dde7ff659c98b3811284b3c5b9d07e93f1fc8b11e5bb8f85bd2"
 dependencies = [
  "prettyplease",
  "proc-macro2",
@@ -12385,39 +11585,39 @@ dependencies = [
 
 [[package]]
 name = "tonic-health"
-version = "0.14.6"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fcfab99db777fba2802f0dfa861d1628d1ae916fb199d29819941f139ae85082"
+checksum = "cb7cd9356cb8f56ea35c60dcb8d09e9a2e33c19b886aa2d591a5ed9fb029e124"
 dependencies = [
  "prost 0.14.3",
  "tokio",
  "tokio-stream",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tonic-prost",
 ]
 
 [[package]]
 name = "tonic-prost"
-version = "0.14.6"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "50849f68853be452acf590cde0b146665b8d507b3b8af17261df47e02c209ea0"
+checksum = "8b9b1c05c69c6c411668895468406dc13fe15785ca349e50d3817ccc24b21dbc"
 dependencies = [
  "bytes",
  "prost 0.14.3",
- "tonic 0.14.6",
+ "tonic 0.14.11",
 ]
 
 [[package]]
 name = "tonic-reflection"
-version = "0.14.6"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "acccd136a4bf19810a1fde9c74edc6129b42a66b44d0c1c8aaa67aeb49a146a7"
+checksum = "c7b13c34193bfe6b8dd545925430bf94fe489b41b0bc59a46f0f75ddbbc53839"
 dependencies = [
  "prost 0.14.3",
  "prost-types 0.14.3",
  "tokio",
  "tokio-stream",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tonic-prost",
 ]
 
@@ -12441,7 +11641,7 @@ dependencies = [
  "tokio",
  "tokio-rustls",
  "tokio-stream",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tower 0.5.3",
  "tower-layer",
  "tower-service",
@@ -12450,9 +11650,9 @@ dependencies = [
 
 [[package]]
 name = "tonic-web"
-version = "0.14.6"
+version = "0.14.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5e6a1b6319ca4b61a4c0f0c94d439c8f3ed344cca56fe0df40e1fe4be11380b"
+checksum = "036d5a47337486a8ed34c3468690df4788d8aef2b0a184f52f13bc0f23ec58b7"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -12460,7 +11660,7 @@ dependencies = [
  "http-body",
  "pin-project",
  "tokio-stream",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tower-layer",
  "tower-service",
  "tracing",
@@ -12481,7 +11681,7 @@ dependencies = [
  "rand 0.8.6",
  "slab",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tower-layer",
  "tower-service",
  "tracing",
@@ -12501,7 +11701,7 @@ dependencies = [
  "slab",
  "sync_wrapper",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tower-layer",
  "tower-service",
  "tracing",
@@ -12529,7 +11729,7 @@ dependencies = [
  "percent-encoding",
  "pin-project-lite",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tower 0.5.3",
  "tower-layer",
  "tower-service",
@@ -12693,12 +11893,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "treeline"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a7f741b240f1a48843f9b8e0444fb55fb2a4ff67293b50a9179dfd5ea67f8d41"
-
-[[package]]
 name = "try-lock"
 version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -12743,14 +11937,14 @@ dependencies = [
 [[package]]
 name = "typed-store"
 version = "0.4.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "anyhow",
  "backoff",
  "bcs",
  "bincode",
  "eyre",
- "fastcrypto 0.1.11",
+ "fastcrypto 0.1.12",
  "fdlimit 0.2.1",
  "hdrhistogram",
  "msim",
@@ -12763,6 +11957,7 @@ dependencies = [
  "sui-macros",
  "tap",
  "thiserror 1.0.69",
+ "tikv-jemalloc-sys",
  "tokio",
  "tracing",
  "typed-store-derive",
@@ -12771,8 +11966,8 @@ dependencies = [
 
 [[package]]
 name = "typed-store"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "async-trait",
  "bcs",
@@ -12799,7 +11994,7 @@ dependencies = [
 [[package]]
 name = "typed-store-derive"
 version = "0.3.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "itertools 0.13.0",
  "proc-macro2",
@@ -12810,7 +12005,7 @@ dependencies = [
 [[package]]
 name = "typed-store-error"
 version = "0.4.0"
-source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.81.0#bf0c491c17b83a69df85f0e82fd55515484d585a"
+source = "git+https://github.com/MystenLabs/sui?tag=testnet-v1.86.0#dea419e6261ad8acfa94b580d45069d88f2fba07"
 dependencies = [
  "serde",
  "thiserror 1.0.69",
@@ -12869,22 +12064,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eaea85b334db583fe3274d12b4cd1880032beab409c0d774be044d4480ab9a94"
 
 [[package]]
-name = "unescape"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ccb97dac3243214f8d8507998906ca3e2e0b900bf9bf4870477f125b82e68f6e"
-
-[[package]]
 name = "unicase"
 version = "2.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dbc4bc3a9f746d862c45cb89d705aa10f187bb96c76001afab07a0d35ce60142"
-
-[[package]]
-name = "unicode-bidi"
-version = "0.3.18"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c1cb5db39152898a79168971543b1cb5020dff7fe43c8dc468b0885f5e29df5"
 
 [[package]]
 name = "unicode-ident"
@@ -12900,12 +12083,6 @@ checksum = "5fd4f6878c9cb28d874b009da9e8d183b5abc80117c40bbd187a1fde336be6e8"
 dependencies = [
  "tinyvec",
 ]
-
-[[package]]
-name = "unicode-properties"
-version = "0.1.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7df058c713841ad818f1dc5d3fd88063241cc61f49f5fbea4b951e8cf5a8d71d"
 
 [[package]]
 name = "unicode-segmentation"
@@ -12943,7 +12120,7 @@ version = "0.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc1de2c688dc15305988b563c3854064043356019f97a4b46276fe734c4f07ea"
 dependencies = [
- "crypto-common 0.1.7",
+ "crypto-common",
  "subtle",
 ]
 
@@ -13081,16 +12258,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
-name = "versions"
-version = "4.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ee97e1d97bd593fb513912a07691b742361b3dd64ad56f2c694ea2dbfe0665d3"
-dependencies = [
- "itertools 0.10.5",
- "nom",
-]
-
-[[package]]
 name = "vfs"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -13117,8 +12284,8 @@ dependencies = [
 
 [[package]]
 name = "walrus-core"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "base64 0.22.1",
  "bcs",
@@ -13139,8 +12306,8 @@ dependencies = [
 
 [[package]]
 name = "walrus-proc-macros"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "darling 0.23.0",
  "proc-macro2",
@@ -13150,8 +12317,8 @@ dependencies = [
 
 [[package]]
 name = "walrus-sdk"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -13182,7 +12349,7 @@ dependencies = [
  "tempfile",
  "thiserror 2.0.18",
  "tokio",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tracing",
  "url",
  "utoipa",
@@ -13195,8 +12362,8 @@ dependencies = [
 
 [[package]]
 name = "walrus-service"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -13277,14 +12444,14 @@ dependencies = [
  "tokio",
  "tokio-metrics",
  "tokio-stream",
- "tokio-util 0.7.18 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tokio-util 0.7.18",
  "tower 0.5.3",
  "tower-http",
  "tracing",
  "tracing-opentelemetry 0.32.1",
  "tracing-subscriber",
  "twox-hash 2.1.2",
- "typed-store 1.58.1",
+ "typed-store 1.62.0",
  "utoipa",
  "utoipa-redoc",
  "uuid",
@@ -13296,13 +12463,13 @@ dependencies = [
  "walrus-test-utils",
  "walrus-utils",
  "x509-cert",
- "zstd",
+ "zstd 0.13.3",
 ]
 
 [[package]]
 name = "walrus-storage-node-client"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "bcs",
  "bytes",
@@ -13336,8 +12503,8 @@ dependencies = [
 
 [[package]]
 name = "walrus-sui"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -13351,11 +12518,9 @@ dependencies = [
  "futures-util",
  "home",
  "inflections",
- "jsonrpsee",
  "move-core-types",
  "move-package",
- "move-package-alt",
- "move-package-alt-compilation",
+ "move-package-compilation",
  "mysten-metrics",
  "prometheus",
  "prost 0.14.3",
@@ -13383,7 +12548,7 @@ dependencies = [
  "thiserror 2.0.18",
  "tokio",
  "tokio-stream",
- "tonic 0.14.6",
+ "tonic 0.14.11",
  "tracing",
  "url",
  "urlencoding",
@@ -13392,13 +12557,13 @@ dependencies = [
  "walrus-core",
  "walrus-test-utils",
  "walrus-utils",
- "zstd",
+ "zstd 0.13.3",
 ]
 
 [[package]]
 name = "walrus-test-utils"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "anyhow",
  "once_cell",
@@ -13411,8 +12576,8 @@ dependencies = [
 
 [[package]]
 name = "walrus-utils"
-version = "1.58.1"
-source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.58.1#e53a60444ac7ee5d9f1b0316a7a77adcf3555f71"
+version = "1.62.0"
+source = "git+https://github.com/MystenLabs/walrus?tag=testnet-v1.62.0#5c1f6473eefedeb7aa70dd6dccce4428bccf0690"
 dependencies = [
  "anyhow",
  "bytes",
@@ -13473,12 +12638,6 @@ checksum = "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
 dependencies = [
  "wit-bindgen 0.51.0",
 ]
-
-[[package]]
-name = "wasite"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8dad83b4f25e74f184f64c43b150b91efe7647395b42289f38e50566d82855b"
 
 [[package]]
 name = "wasm-bindgen"
@@ -13603,50 +12762,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "webpki-root-certs"
-version = "0.26.11"
+name = "webpki-roots"
+version = "1.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75c7f0ef91146ebfb530314f5f1d24528d7f0767efbfd31dce919275413e393e"
-dependencies = [
- "webpki-root-certs 1.0.7",
-]
-
-[[package]]
-name = "webpki-root-certs"
-version = "1.0.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f31141ce3fc3e300ae89b78c0dd67f9708061d1d2eda54b8209346fd6be9a92c"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
 dependencies = [
  "rustls-pki-types",
-]
-
-[[package]]
-name = "webpki-roots"
-version = "0.26.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "521bc38abb08001b01866da9f51eb7c5d647a19260e00054a8c7fd5f9e57f7a9"
-dependencies = [
- "webpki-roots 1.0.7",
-]
-
-[[package]]
-name = "webpki-roots"
-version = "1.0.7"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "52f5ee44c96cf55f1b349600768e3ece3a8f26010c05265ab73f945bb1a2eb9d"
-dependencies = [
- "rustls-pki-types",
-]
-
-[[package]]
-name = "whoami"
-version = "1.6.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d4a4db5077702ca3015d3d02d74974948aba2ad9e12ab7df718ee64ccd7e97d"
-dependencies = [
- "libredox",
- "wasite",
- "web-sys",
 ]
 
 [[package]]
@@ -13658,12 +12779,6 @@ dependencies = [
  "bytemuck",
  "safe_arch",
 ]
-
-[[package]]
-name = "widestring"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "17882f045410753661207383517a6f62ec3dbeb6a4ed2acce01f0728238d1983"
 
 [[package]]
 name = "winapi"
@@ -13687,7 +12802,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -13806,15 +12921,6 @@ dependencies = [
 
 [[package]]
 name = "windows-sys"
-version = "0.45.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75283be5efb2831d37ea142365f009c02ec203cd29a3ebecbc093d52315b66d0"
-dependencies = [
- "windows-targets 0.42.2",
-]
-
-[[package]]
-name = "windows-sys"
 version = "0.48.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "677d2418bec65e3338edb076e806bc1ec15693c5d0104683f2efe857f61056a9"
@@ -13847,21 +12953,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc"
 dependencies = [
  "windows-link 0.2.1",
-]
-
-[[package]]
-name = "windows-targets"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e5180c00cd44c9b1c88adb3693291f1cd93605ded80c250a75d472756b4d071"
-dependencies = [
- "windows_aarch64_gnullvm 0.42.2",
- "windows_aarch64_msvc 0.42.2",
- "windows_i686_gnu 0.42.2",
- "windows_i686_msvc 0.42.2",
- "windows_x86_64_gnu 0.42.2",
- "windows_x86_64_gnullvm 0.42.2",
- "windows_x86_64_msvc 0.42.2",
 ]
 
 [[package]]
@@ -13906,12 +12997,6 @@ dependencies = [
 
 [[package]]
 name = "windows_aarch64_gnullvm"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "597a5118570b68bc08d8d59125332c54f1ba9d9adeedeef5b99b02ba2b0698f8"
-
-[[package]]
-name = "windows_aarch64_gnullvm"
 version = "0.48.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2b38e32f0abccf9987a4e3079dfb67dcd799fb61361e53e2882c3cbaf0d905d8"
@@ -13924,12 +13009,6 @@ checksum = "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3"
 
 [[package]]
 name = "windows_aarch64_msvc"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e08e8864a60f06ef0d0ff4ba04124db8b0fb3be5776a5cd47641e942e58c4d43"
-
-[[package]]
-name = "windows_aarch64_msvc"
 version = "0.48.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc35310971f3b2dbbf3f0690a219f40e2d9afcf64f9ab7cc1be722937c26b4bc"
@@ -13939,12 +13018,6 @@ name = "windows_aarch64_msvc"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469"
-
-[[package]]
-name = "windows_i686_gnu"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c61d927d8da41da96a81f029489353e68739737d3beca43145c8afec9a31a84f"
 
 [[package]]
 name = "windows_i686_gnu"
@@ -13966,12 +13039,6 @@ checksum = "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66"
 
 [[package]]
 name = "windows_i686_msvc"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44d840b6ec649f480a41c8d80f9c65108b92d89345dd94027bfe06ac444d1060"
-
-[[package]]
-name = "windows_i686_msvc"
 version = "0.48.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f55c233f70c4b27f66c523580f78f1004e8b5a8b659e05a4eb49d4166cca406"
@@ -13981,12 +13048,6 @@ name = "windows_i686_msvc"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66"
-
-[[package]]
-name = "windows_x86_64_gnu"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8de912b8b8feb55c064867cf047dda097f92d51efad5b491dfb98f6bbb70cb36"
 
 [[package]]
 name = "windows_x86_64_gnu"
@@ -14002,12 +13063,6 @@ checksum = "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78"
 
 [[package]]
 name = "windows_x86_64_gnullvm"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "26d41b46a36d453748aedef1486d5c7a85db22e56aff34643984ea85514e94a3"
-
-[[package]]
-name = "windows_x86_64_gnullvm"
 version = "0.48.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b7b52767868a23d5bab768e390dc5f5c55825b6d30b86c844ff2dc7414044cc"
@@ -14017,12 +13072,6 @@ name = "windows_x86_64_gnullvm"
 version = "0.52.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d"
-
-[[package]]
-name = "windows_x86_64_msvc"
-version = "0.42.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9aec5da331524158c6d1a4ac0ab1541149c0b9505fde06423b02f5ef0106b9f0"
 
 [[package]]
 name = "windows_x86_64_msvc"
@@ -14178,29 +13227,10 @@ version = "0.2.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1301e935010a701ae5f8655edc0ad17c44bad3ac5ce8c39185f75453b720ae94"
 dependencies = [
- "const-oid 0.9.6",
+ "const-oid",
  "der 0.7.10",
  "spki 0.7.3",
  "tls_codec",
-]
-
-[[package]]
-name = "x509-certificate"
-version = "0.23.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "66534846dec7a11d7c50a74b7cdb208b9a581cad890b7866430d438455847c85"
-dependencies = [
- "bcder",
- "bytes",
- "chrono",
- "der 0.7.10",
- "hex",
- "pem",
- "ring",
- "signature 2.2.0",
- "spki 0.7.3",
- "thiserror 1.0.69",
- "zeroize",
 ]
 
 [[package]]
@@ -14402,7 +13432,16 @@ version = "0.13.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e91ee311a569c327171651566e07972200e76fcfe2242a4fa446149a3881c08a"
 dependencies = [
- "zstd-safe",
+ "zstd-safe 7.2.4",
+]
+
+[[package]]
+name = "zstd"
+version = "0.14.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "465cb081cac3a28a84ef547702dba1fe0f4a9f22e4e57a0b675ceee028c2af80"
+dependencies = [
+ "zstd-safe 8.4.0",
 ]
 
 [[package]]
@@ -14415,12 +13454,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "zstd-sys"
-version = "2.0.16+zstd.1.5.7"
+name = "zstd-safe"
+version = "8.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91e19ebc2adc8f83e43039e79776e3fda8ca919132d68a1fed6a5faca2683748"
+checksum = "9b09bddd92c53b91833f4df03e0ea07e02d8367cfcd15a3b9acda94fc273f793"
 dependencies = [
- "bindgen 0.72.1",
+ "zstd-sys",
+]
+
+[[package]]
+name = "zstd-sys"
+version = "2.2.0+zstd.1.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c3f4089cda6dda4dc43c43dd9f8964140064fd2f752f3da46c3a483c3c175160"
+dependencies = [
  "cc",
  "pkg-config",
 ]

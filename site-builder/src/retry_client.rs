@@ -19,10 +19,7 @@ pub fn new_retriable_sui_client(
     rpc_url: &str,
     backoff_config: ExponentialBackoffConfig,
 ) -> anyhow::Result<RetriableSuiClient> {
-    RetriableSuiClient::new(
-        vec![LazySuiClientBuilder::new(rpc_url, None)],
-        backoff_config,
-    )
+    RetriableSuiClient::new(vec![LazySuiClientBuilder::new(rpc_url)], backoff_config)
 }
 
 /// Fetches the staking object by its ID.

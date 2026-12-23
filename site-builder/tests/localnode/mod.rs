@@ -6,11 +6,13 @@ use std::{
     path::{Path, PathBuf},
     str::FromStr,
     sync::{Arc, Once},
+    time::Duration,
 };
 
-use anyhow::{anyhow, bail};
+use anyhow::{anyhow, bail, Context};
+use futures::TryStreamExt;
 use move_core_types::{account_address::AccountAddress, language_storage::StructTag};
-use move_package_alt::schema::Environment;
+use move_package::schema::Environment;
 use serde::Deserialize;
 use site_builder::{
     args::GeneralArgs,
@@ -21,26 +23,27 @@ use site_builder::{
 };
 use sui_move_build::BuildConfig;
 use sui_sdk::{
-    rpc_types::{
-        ObjectChange,
-        SuiData,
-        SuiExecutionStatus,
-        SuiObjectDataOptions,
-        SuiTransactionBlockEffectsAPI,
-        SuiTransactionBlockResponse,
-        SuiTransactionBlockResponseOptions,
-        SuiTransactionBlockResponseQuery,
-        TransactionFilter,
+    sui_rpc::{
+        field::{FieldMask, FieldMaskUtil},
+        proto::sui::rpc::v2::{
+            changed_object::{IdOperation, InputObjectState, OutputObjectState},
+            filter::transaction::move_call,
+            ChangedObject,
+            ExecutedTransaction,
+            GetObjectRequest,
+            GetServiceInfoRequest,
+            ListTransactionsRequest,
+            TransactionFilter,
+        },
+        Client as GrpcClient,
     },
-    SuiClient,
-    SuiClientBuilder,
+    SUI_COIN_TYPE,
 };
 use sui_types::{
     base_types::{ObjectID, SuiAddress},
     dynamic_field::derive_dynamic_field_id,
     programmable_transaction_builder::ProgrammableTransactionBuilder,
     transaction::TransactionData,
-    transaction_driver_types::ExecuteTransactionRequestType,
     Identifier,
     TypeTag,
 };
@@ -53,6 +56,7 @@ use walrus_sdk::{
         BlobId,
         QuiltPatchId,
     },
+    core_utils::backoff::ExponentialBackoffConfig,
     error::ClientResult,
     node_client::WalrusNodeClient,
     sui::{
@@ -66,6 +70,13 @@ use walrus_sdk::{
     },
 };
 use walrus_service::test_utils::{test_cluster, StorageNodeHandle, TestCluster};
+use walrus_sui::{
+    client::{
+        retry_client::{retriable_sui_client::MAX_GAS_PAYMENT_OBJECTS, RetriableSuiClient},
+        SuiClientError,
+    },
+    types::transaction::{ObjectChangeEntry, TransactionEffectsStatus},
+};
 use walrus_test_utils::WithTempDir;
 
 pub mod args_builder;
@@ -122,7 +133,10 @@ pub struct WalrusSitesClusterState {
 
 pub struct TestSetup {
     pub cluster_state: WalrusSitesClusterState,
-    pub client: SuiClient,
+    pub client: RetriableSuiClient,
+    /// Raw gRPC client, for the calls that `RetriableSuiClient` does not offer: searching
+    /// transactions by Move call, and reading at a given checkpoint.
+    grpc_client: GrpcClient,
     pub sites_config: WithTempDir<(SitesConfig, PathBuf)>,
     pub wallet: WithTempDir<Wallet>,
     pub walrus_config: WithTempDir<(ContractConfig, PathBuf)>,
@@ -153,7 +167,9 @@ impl TestSetup {
         let (sui_cluster_handle, walrus_cluster, walrus_admin_client, system_context, _) =
             builder.build().await?;
         let rpc_url = sui_cluster_handle.as_ref().lock().await.rpc_url();
-        let sui_client = SuiClientBuilder::default().build(rpc_url).await?;
+        let sui_client =
+            RetriableSuiClient::new_for_rpc_urls(&[&rpc_url], ExponentialBackoffConfig::default())?;
+        let grpc_client = GrpcClient::new(rpc_url)?;
 
         // ================================= Publish Walrus-Sites ==================================
         let mut walrus_sites_publisher =
@@ -184,6 +200,7 @@ impl TestSetup {
                 walrus_sites_publisher,
             },
             client: sui_client,
+            grpc_client,
             sites_config,
             wallet: test_wallet,
             walrus_config,
@@ -233,116 +250,157 @@ impl TestSetup {
             .await
     }
 
-    pub async fn last_site_created(&self) -> anyhow::Result<SiteFields> {
-        let resp = self
-            .client
-            .read_api()
-            .query_transaction_blocks(
-                SuiTransactionBlockResponseQuery::new_with_filter(
-                    TransactionFilter::MoveFunction {
-                        package: self.walrus_sites_package_id,
-                        module: Some("site".to_string()),
-                        function: Some("new_site".to_string()),
-                    },
-                ),
-                None,
-                Some(1),
-                true,
-            )
-            .await?;
+    /// Waits until the fullnode's indexes include everything executed so far.
+    ///
+    /// The fullnode indexes checkpoints asynchronously, so the gRPC list APIs (transactions, owned
+    /// objects, dynamic fields) can trail transactions that are already final. Reads pinned to a
+    /// checkpoint fail with `OutOfRange` until every index has committed that checkpoint.
+    async fn wait_for_indexes(&self) -> anyhow::Result<()> {
+        const POLL_INTERVAL: Duration = Duration::from_millis(50);
+        const TIMEOUT: Duration = Duration::from_secs(60);
 
-        let first = resp
-            .data
-            .first()
-            .ok_or(anyhow!("No create site transaction found"))?;
-        let resp = self
-            .client
-            .read_api()
-            .get_transaction_with_options(
-                first.digest,
-                SuiTransactionBlockResponseOptions::new().with_object_changes(),
-            )
-            .await?;
+        let mut client = self.grpc_client.clone();
+        let height = client
+            .ledger_client()
+            .get_service_info(GetServiceInfoRequest::default())
+            .await?
+            .into_inner()
+            .checkpoint_height
+            .context("the fullnode did not report its checkpoint height")?;
 
-        let site_id = resp
-            .object_changes
-            .as_ref()
-            .expect("expected object_changes")
-            .iter()
-            .find_map(|chng| match chng {
-                ObjectChange::Created {
-                    object_type,
-                    object_id,
-                    ..
-                } if *object_type
-                    == StructTag {
-                        address: self.walrus_sites_package_id.into(),
-                        module: Identifier::from_str("site").unwrap(),
-                        name: Identifier::from_str("Site").unwrap(),
-                        type_params: vec![],
-                    } =>
-                {
-                    Some(*object_id)
+        tokio::time::timeout(TIMEOUT, async {
+            loop {
+                // Any object that always exists works here; 0x6 is the clock.
+                let request = GetObjectRequest::default()
+                    .with_object_id("0x6")
+                    .with_at_checkpoint(height)
+                    .with_read_mask(FieldMask::from_paths(["object_id"]));
+                match client.ledger_client().get_object(request).await {
+                    Ok(_) => return Ok(()),
+                    Err(status)
+                        if matches!(
+                            status.code(),
+                            tonic::Code::OutOfRange | tonic::Code::Unavailable
+                        ) =>
+                    {
+                        tokio::time::sleep(POLL_INTERVAL).await
+                    }
+                    Err(status) => return Err(status.into()),
                 }
-                _ => None,
-            })
-            .ok_or(anyhow!("Could not find site"))?;
+            }
+        })
+        .await
+        .with_context(|| format!("timed out waiting for checkpoint {height} to be indexed"))?
+    }
 
-        contracts::get_sui_object(&self.client, site_id).await
+    /// Returns the transactions that called any of the given `(module, function)` pairs of the
+    /// package, oldest first, with the fields selected by `read_mask`.
+    async fn transactions_calling(
+        &self,
+        package: ObjectID,
+        functions: &[(&str, &str)],
+        read_mask: &[&str],
+    ) -> anyhow::Result<Vec<ExecutedTransaction>> {
+        self.wait_for_indexes().await?;
+
+        let filter = TransactionFilter::any(
+            functions
+                .iter()
+                .map(|(module, function)| move_call(format!("{package}::{module}::{function}"))),
+        );
+        let request = ListTransactionsRequest::default()
+            .with_read_mask(FieldMask::from_paths(read_mask))
+            .with_filter(filter);
+
+        Ok(self
+            .grpc_client
+            .list_transactions(request)
+            .try_filter_map(|frame| std::future::ready(Ok(frame.transaction)))
+            .try_collect()
+            .await?)
+    }
+
+    /// Whether the object currently exists on chain.
+    pub async fn object_exists(&self, object_id: ObjectID) -> anyhow::Result<bool> {
+        Ok(self.object_bcs(object_id).await?.is_some())
+    }
+
+    /// Returns the BCS-encoded contents of a Move object, or `None` if it does not exist.
+    async fn object_bcs(&self, object_id: ObjectID) -> anyhow::Result<Option<Vec<u8>>> {
+        match self.client.get_object_contents(object_id).await {
+            Ok((_, bcs)) => Ok(Some(bcs.value().to_vec())),
+            Err(SuiClientError::GrpcError(status)) if status.code() == tonic::Code::NotFound => {
+                Ok(None)
+            }
+            Err(e) => Err(e.into()),
+        }
+    }
+
+    pub async fn last_site_created(&self) -> anyhow::Result<SiteFields> {
+        let transactions = self
+            .transactions_calling(
+                self.walrus_sites_package_id,
+                &[("site", "new_site")],
+                &["effects.changed_objects"],
+            )
+            .await?;
+        let last = transactions
+            .last()
+            .ok_or(anyhow!("No create site transaction found"))?;
+
+        let site_tag = StructTag {
+            address: self.walrus_sites_package_id.into(),
+            module: Identifier::from_str("site")?,
+            name: Identifier::from_str("Site")?,
+            type_params: vec![],
+        };
+        let site_id = last
+            .effects()
+            .changed_objects
+            .iter()
+            .find(|change| {
+                change.id_operation() == IdOperation::Created && is_type(change, &site_tag)
+            })
+            .ok_or(anyhow!("Could not find site"))?
+            .object_id()
+            .parse()?;
+
+        Ok(self.client.get_sui_object(site_id).await?)
     }
 
     pub async fn site_resources(&self, site_id: ObjectID) -> anyhow::Result<Vec<SuiResource>> {
-        let mut resources = vec![];
-        let mut has_next = true;
+        self.wait_for_indexes().await?;
+
+        let mut resource_ids: Vec<ObjectID> = vec![];
         let mut cursor = None;
-        while has_next {
-            let dfs = self
+        loop {
+            let page = self
                 .client
-                .read_api()
                 .get_dynamic_fields(site_id, cursor, None)
                 .await?;
-            has_next = dfs.has_next_page;
-            cursor = dfs.next_cursor;
-
-            let ids = dfs
-                .data
-                .into_iter()
-                .map(|df| df.object_id)
-                .collect::<Vec<ObjectID>>();
-
-            let resource_fields = self
-                .client
-                .read_api()
-                .multi_get_object_with_options(ids, SuiObjectDataOptions::new().with_bcs())
-                .await?;
-
-            let mut resources_chunk = resource_fields
-                .into_iter()
-                .map(|df| {
-                    let Some(obj_bcs) = df.data.unwrap().bcs.unwrap().try_into_move() else {
-                        return Ok(None);
-                    };
-                    if !obj_bcs
-                        .type_
-                        .type_params
-                        .first()
-                        .unwrap()
-                        .to_canonical_string(false)
-                        .ends_with("::site::ResourcePath")
-                    {
-                        return Ok(None);
-                    };
-                    Ok(Some(
-                        bcs::from_bytes::<ResourceDynamicField>(&obj_bcs.bcs_bytes)?.value,
-                    ))
-                })
-                .collect::<anyhow::Result<Vec<Option<SuiResource>>>>()?
-                .into_iter()
-                .flatten()
-                .collect::<Vec<SuiResource>>();
-            resources.append(&mut resources_chunk);
+            resource_ids.extend(
+                page.fields
+                    .into_iter()
+                    .filter(|df| {
+                        df.name_type
+                            .to_canonical_string(false)
+                            .ends_with("::site::ResourcePath")
+                    })
+                    .map(|df| df.field_id),
+            );
+            if !page.has_next_page {
+                break;
+            }
+            cursor = page.next_cursor;
         }
-        Ok(resources)
+
+        Ok(self
+            .client
+            .get_sui_objects::<ResourceDynamicField>(&resource_ids)
+            .await?
+            .into_iter()
+            .map(|df| df.value)
+            .collect())
     }
 
     /// Fetch a `Vec<u8>`-keyed dynamic field from a site object by its key bytes.
@@ -354,17 +412,10 @@ impl TestSetup {
         let vec_u8_tag = TypeTag::Vector(Box::new(TypeTag::U8));
         let df_id = derive_dynamic_field_id(site_id, &vec_u8_tag, &bcs::to_bytes(&key.to_vec())?)?;
 
-        let resp = self
-            .client
-            .read_api()
-            .get_object_with_options(df_id, SuiObjectDataOptions::new().with_bcs())
-            .await?;
-
-        let Some(data) = resp.data else {
+        let Some(object_bcs) = self.object_bcs(df_id).await? else {
             return Ok(None);
         };
-        let obj_bcs = data.bcs.unwrap().try_into_move().unwrap();
-        let df: SuiDynamicField<Vec<u8>, T> = bcs::from_bytes(&obj_bcs.bcs_bytes)?;
+        let df: SuiDynamicField<Vec<u8>, T> = bcs::from_bytes(&object_bcs)?;
         Ok(Some(df.value))
     }
 
@@ -431,7 +482,7 @@ impl TestSetup {
     /// Get blob information from a blob object ID.
     /// Returns a `TestBlob` struct with the blob's storage information including end_epoch.
     pub async fn get_blob_info(&self, blob_object_id: ObjectID) -> anyhow::Result<TestBlob> {
-        contracts::get_sui_object(&self.client, blob_object_id).await
+        Ok(self.client.get_sui_object(blob_object_id).await?)
     }
 
     /// Get all blob objects owned by the specified address.
@@ -440,38 +491,34 @@ impl TestSetup {
         &self,
         wallet_address: SuiAddress,
     ) -> anyhow::Result<Vec<TestBlob>> {
-        let owned_blobs = self
-            .client
-            .read_api()
-            .get_owned_objects(
-                wallet_address,
-                Some(sui_sdk::rpc_types::SuiObjectResponseQuery::new_with_filter(
-                    sui_sdk::rpc_types::SuiObjectDataFilter::StructType(StructTag {
-                        address: self.cluster_state.system_context.walrus_pkg_id.into(),
-                        module: Identifier::from_str("blob")?,
-                        name: Identifier::from_str("Blob")?,
-                        type_params: vec![],
-                    }),
-                )),
-                None,
-                None,
-            )
-            .await?;
+        self.wait_for_indexes().await?;
 
-        let blob_object_ids: Vec<ObjectID> = owned_blobs
-            .data
-            .into_iter()
-            .filter_map(|obj| obj.data.map(|d| d.object_id))
-            .collect();
-
-        // Fetch full blob info for each object ID
-        let mut blobs = Vec::new();
-        for object_id in blob_object_ids {
-            let blob = self.get_blob_info(object_id).await?;
-            blobs.push(blob);
+        let blob_tag = self.blob_struct_tag()?;
+        let mut blob_object_ids: Vec<ObjectID> = vec![];
+        let mut cursor = None;
+        loop {
+            let page = self
+                .client
+                .get_owned_objects(wallet_address, Some(blob_tag.clone()), cursor)
+                .await?;
+            blob_object_ids.extend(page.data.into_iter().map(|entry| entry.object_id));
+            if !page.has_next_page {
+                break;
+            }
+            cursor = page.next_cursor;
         }
 
-        Ok(blobs)
+        Ok(self.client.get_sui_objects(&blob_object_ids).await?)
+    }
+
+    /// The type of the Walrus `Blob` objects on the test cluster.
+    fn blob_struct_tag(&self) -> anyhow::Result<StructTag> {
+        Ok(StructTag {
+            address: self.cluster_state.system_context.walrus_pkg_id.into(),
+            module: Identifier::from_str("blob")?,
+            name: Identifier::from_str("Blob")?,
+            type_params: vec![],
+        })
     }
 
     /// Wait for all Walrus nodes to reach the specified epoch.
@@ -487,99 +534,41 @@ impl TestSetup {
     /// This queries all transactions that called `extend_blob` on the Walrus system package,
     /// then extracts the mutated Blob object IDs from those transactions.
     pub async fn get_extended_blob_object_ids(&self) -> anyhow::Result<Vec<ObjectID>> {
-        let walrus_pkg_id = self.cluster_state.system_context.walrus_pkg_id;
-
-        // Query transactions that called extend_blob
-        let resp = self
-            .client
-            .read_api()
-            .query_transaction_blocks(
-                SuiTransactionBlockResponseQuery::new_with_filter(
-                    TransactionFilter::MoveFunction {
-                        package: walrus_pkg_id,
-                        module: Some("system".to_string()),
-                        function: Some("extend_blob".to_string()),
-                    },
-                ),
-                None,
-                None,
-                true,
+        let transactions = self
+            .transactions_calling(
+                self.cluster_state.system_context.walrus_pkg_id,
+                &[("system", "extend_blob")],
+                &["effects.changed_objects"],
             )
             .await?;
 
-        let mut blob_object_ids = Vec::new();
-        let blob_struct_tag = StructTag {
-            address: walrus_pkg_id.into(),
-            module: Identifier::from_str("blob")?,
-            name: Identifier::from_str("Blob")?,
-            type_params: vec![],
-        };
-
-        for tx in resp.data {
-            let full_resp = self
-                .client
-                .read_api()
-                .get_transaction_with_options(
-                    tx.digest,
-                    SuiTransactionBlockResponseOptions::new().with_object_changes(),
-                )
-                .await?;
-
-            if let Some(changes) = full_resp.object_changes {
-                for change in changes {
-                    if let ObjectChange::Mutated {
-                        object_id,
-                        object_type,
-                        ..
-                    } = change
-                    {
-                        if object_type == blob_struct_tag {
-                            blob_object_ids.push(object_id);
-                        }
-                    }
-                }
-            }
-        }
-
-        Ok(blob_object_ids)
+        let blob_tag = self.blob_struct_tag()?;
+        transactions
+            .iter()
+            .flat_map(|tx| &tx.effects().changed_objects)
+            .filter(|change| is_mutation(change) && is_type(change, &blob_tag))
+            .map(|change| Ok(change.object_id().parse()?))
+            .collect()
     }
 
-    /// Returns transaction blocks that called any of the given `(module, function)` pairs on the
-    /// walrus_sites package.
-    pub async fn transaction_blocks_with_functions(
+    /// Returns the transactions that called any of the given `(module, function)` pairs on the
+    /// walrus_sites package, oldest first, together with their digests.
+    pub async fn transactions_with_functions(
         &self,
         functions: &[(&str, &str)],
-    ) -> anyhow::Result<Vec<SuiTransactionBlockResponse>> {
-        let mut txs = std::collections::HashMap::new();
-        for &(module, function) in functions {
-            let resp = self
-                .client
-                .read_api()
-                .query_transaction_blocks(
-                    SuiTransactionBlockResponseQuery::new(
-                        Some(TransactionFilter::MoveFunction {
-                            package: self.walrus_sites_package_id,
-                            module: Some(module.to_string()),
-                            function: Some(function.to_string()),
-                        }),
-                        Some(SuiTransactionBlockResponseOptions {
-                            show_input: true,
-                            show_raw_input: true,
-                            ..Default::default()
-                        }),
-                    ),
-                    None,
-                    None,
-                    false,
-                )
-                .await?;
-            for tx in resp.data {
-                txs.entry(tx.digest).or_insert(tx);
-            }
-        }
-        let mut result: Vec<_> = txs.into_values().collect();
-        result.sort_by_key(|tx| tx.timestamp_ms.unwrap_or(0));
-        Ok(result)
+    ) -> anyhow::Result<Vec<(String, TransactionData)>> {
+        self.transactions_calling(
+            self.walrus_sites_package_id,
+            functions,
+            &["digest", "transaction.bcs"],
+        )
+        .await?
+        .iter()
+        .map(|tx| {
+            let data = bcs::from_bytes(tx.transaction().bcs().value())?;
+            Ok((tx.digest().to_string(), data))
+        })
+        .collect()
     }
 
     // ============ Convenient accessors ============
@@ -611,6 +600,17 @@ impl TestSetup {
     }
 }
 
+/// Whether the changed object has the given type.
+fn is_type(change: &ChangedObject, tag: &StructTag) -> bool {
+    StructTag::from_str(change.object_type()).is_ok_and(|object_type| object_type == *tag)
+}
+
+/// Whether the object existed before the transaction, and still exists after it.
+fn is_mutation(change: &ChangedObject) -> bool {
+    change.input_state() == InputObjectState::Exists
+        && change.output_state() == OutputObjectState::ObjectWrite
+}
+
 /// Compile and publish the `walrus_site` Move package on a local test cluster.
 ///
 /// Two issues prevent a straightforward build-and-publish:
@@ -621,18 +621,14 @@ impl TestSetup {
 ///    use `get_package_bytes(true)` to inline its modules alongside walrus_site — equivalent
 ///    to `sui client publish --with-unpublished-dependencies`.
 async fn publish_walrus_sites(
-    sui_client: &SuiClient,
+    sui_client: &RetriableSuiClient,
     publisher: &mut Wallet,
 ) -> anyhow::Result<ObjectID> {
     const PUBLISH_GAS_BUDGET: u64 = 5_000_000_000;
+    const CHECKPOINT_TIMEOUT: Duration = Duration::from_secs(60);
 
     // Build package
-    let path_buf = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .unwrap()
-        .join("move")
-        .join("walrus_site");
-    let path = path_buf.as_path();
+    let package_dir = walrus_site_package_without_display()?;
     let mut move_build_config = BuildConfig::new_for_testing();
     // Use a non-matching environment name so the Move.lock [env.testnet] section
     // doesn't resolve walrus_site to a previously-published address.
@@ -648,21 +644,21 @@ async fn publish_walrus_sites(
         .config
         .additional_named_addresses
         .insert("suins".to_string(), AccountAddress::ZERO);
-    let compiled_modules = move_build_config.build(path)?;
+    let compiled_modules = move_build_config.build(package_dir.path())?;
     // Include suins modules inline (address 0x0) since suins isn't on the test cluster.
     let modules_bytes = compiled_modules.get_package_bytes(true);
 
     let wallet_active_address = publisher.active_address();
-    let gas_data = sui_client
-        .coin_read_api()
+    let gas_coins = sui_client
         .select_coins(
             wallet_active_address,
-            None,
-            PUBLISH_GAS_BUDGET as u128,
+            SUI_COIN_TYPE,
+            PUBLISH_GAS_BUDGET.into(),
             vec![],
+            MAX_GAS_PAYMENT_OBJECTS,
         )
         .await?;
-    let gas_price = sui_client.read_api().get_reference_gas_price().await?;
+    let gas_price = sui_client.get_reference_gas_price().await?;
 
     // Tx building
     let mut builder = ProgrammableTransactionBuilder::new();
@@ -678,7 +674,7 @@ async fn publish_walrus_sites(
 
     let tx_data = TransactionData::new_programmable(
         wallet_active_address,
-        gas_data.into_iter().map(|c| c.object_ref()).collect(),
+        gas_coins.iter().map(|coin| coin.object_ref()).collect(),
         pt,
         PUBLISH_GAS_BUDGET,
         gas_price,
@@ -686,36 +682,58 @@ async fn publish_walrus_sites(
 
     let signed_tx = publisher.sign_transaction(&tx_data).await;
     let resp = sui_client
-        .quorum_driver_api()
-        .execute_transaction_block(
-            signed_tx,
-            SuiTransactionBlockResponseOptions::default()
-                .with_object_changes()
-                .with_effects(),
-            Some(ExecuteTransactionRequestType::WaitForLocalExecution),
-        )
+        .execute_transaction(signed_tx, "publish_walrus_sites", CHECKPOINT_TIMEOUT)
         .await?;
 
-    if let SuiExecutionStatus::Failure { error } = resp
-        .effects
-        .ok_or(anyhow!(
-            "No effects in response. Should publish with show_effects: true"
-        ))?
-        .status()
-    {
+    if let TransactionEffectsStatus::Failure { error } = resp.effects_status {
         bail!("Publishing walrus sites failed with error:\n{error}");
     };
 
     resp.object_changes
-        .ok_or(anyhow!(
-            "No object_changes in response. Should publish with show_object_changes: true"
-        ))?
+        .ok_or(anyhow!("No object changes in the publish response."))?
         .into_iter()
-        .find_map(|chng| match chng {
-            ObjectChange::Published { package_id, .. } => Some(package_id),
+        .find_map(|change| match change {
+            ObjectChangeEntry::Published { package_id, .. } => Some(package_id),
             _ => None,
         })
         .ok_or(anyhow!("No published package in response."))
+}
+
+/// Copies the `walrus_site` Move package to a temporary directory, without the creation of the
+/// `Display` object in `init`.
+///
+/// Since Sui v1.84, the framework aborts when a Display V1 object is created, so the package cannot
+/// be published as is.
+// TODO: Publish the package directly once the contract no longer creates a Display V1 object.
+fn walrus_site_package_without_display() -> anyhow::Result<TempDir> {
+    const DISPLAY_STATEMENTS: [&str; 2] = [
+        "    let d = init_site_display(&publisher, ctx);\n",
+        "    transfer::public_transfer(d, ctx.sender());\n",
+    ];
+
+    let package = Path::new(env!("CARGO_MANIFEST_DIR")).join("../move/walrus_site");
+    let copy = TempDir::new()?;
+    std::fs::create_dir(copy.path().join("sources"))?;
+    for dir in ["", "sources"] {
+        for entry in std::fs::read_dir(package.join(dir))? {
+            let entry = entry?;
+            if entry.file_type()?.is_file() {
+                std::fs::copy(entry.path(), copy.path().join(dir).join(entry.file_name()))?;
+            }
+        }
+    }
+
+    let site_module = copy.path().join("sources/site.move");
+    let mut source = std::fs::read_to_string(&site_module)?;
+    for statement in DISPLAY_STATEMENTS {
+        if !source.contains(statement) {
+            bail!("`init` in site.move has changed; this workaround may no longer be needed");
+        }
+        source = source.replace(statement, "");
+    }
+    std::fs::write(site_module, source)?;
+
+    Ok(copy)
 }
 
 pub async fn new_wallet_with_sui_and_wal(

@@ -76,14 +76,10 @@ async fn test_dry_run(site_type: &str, expected_file_count: usize) -> anyhow::Re
     // Get initial FROST balance
     let initial_balance = cluster
         .client
-        .coin_read_api()
-        .get_balance(wallet_address, Some(frost_coin_type.clone()))
+        .get_total_balance(wallet_address, &frost_coin_type)
         .await?;
 
-    println!(
-        "Initial FROST balance: {} FROST",
-        initial_balance.total_balance
-    );
+    println!("Initial FROST balance: {initial_balance} FROST");
 
     let temp_dir = tempfile::tempdir()?;
     let directory = temp_dir.path().to_path_buf();
@@ -170,18 +166,10 @@ async fn test_dry_run(site_type: &str, expected_file_count: usize) -> anyhow::Re
         (result, estimated_cost)
     };
 
-    // Get final FROST balance after publish (if successful)
-    let final_balance = if result.is_ok() {
-        Some(
-            cluster
-                .client
-                .coin_read_api()
-                .get_balance(wallet_address, Some(frost_coin_type.clone()))
-                .await?,
-        )
-    } else {
-        None
-    };
+    let final_balance = cluster
+        .client
+        .get_total_balance(wallet_address, &frost_coin_type)
+        .await?;
 
     // Check that we didn't hit the specific bugs we're testing for
     if let Err(e) = &result {
@@ -198,21 +186,26 @@ async fn test_dry_run(site_type: &str, expected_file_count: usize) -> anyhow::Re
             !error_msg.contains("could not find the object ID for the created Walrus site"),
             "Command failed with object ID panic: {error_msg}"
         );
+
+        // TODO(grpc-migration): Estimating the Sui gas cost is not supported at the moment, so
+        // every dry run stops there. Once it is, require the command to succeed.
+        assert!(
+            error_msg.contains("gas estimation is temporarily unavailable"),
+            "Command failed with an unexpected error: {error_msg}"
+        );
+        assert_eq!(
+            final_balance, initial_balance,
+            "A failed dry run must not spend any FROST"
+        );
     }
 
     // Verify FROST cost if publish was successful
-    if let Some(final_balance) = final_balance {
-        let actual_cost = initial_balance.total_balance - final_balance.total_balance;
+    if result.is_ok() {
+        let actual_cost = u128::from(initial_balance - final_balance);
 
         println!("\n=== FROST Cost Verification ===");
-        println!(
-            "Initial FROST balance: {} FROST",
-            initial_balance.total_balance
-        );
-        println!(
-            "Final FROST balance:   {} FROST",
-            final_balance.total_balance
-        );
+        println!("Initial FROST balance: {initial_balance} FROST");
+        println!("Final FROST balance:   {final_balance} FROST");
         println!("Actual FROST cost:     {actual_cost} FROST");
         if let Some(est) = estimated_cost {
             println!("Estimated FROST cost:  {est} FROST");
@@ -223,9 +216,7 @@ async fn test_dry_run(site_type: &str, expected_file_count: usize) -> anyhow::Re
         assert!(
             actual_cost > 0,
             "Expected FROST to be spent, but balance did not decrease. \
-             Initial: {}, Final: {}",
-            initial_balance.total_balance,
-            final_balance.total_balance
+             Initial: {initial_balance}, Final: {final_balance}"
         );
 
         // Verify the actual cost matches the dry-run estimate
@@ -241,9 +232,6 @@ async fn test_dry_run(site_type: &str, expected_file_count: usize) -> anyhow::Re
         }
     }
 
-    // The test passes if we got here without hitting the specific bugs
-    // Note: The actual publish may fail for other reasons (like network issues),
-    // but as long as we don't hit the iterator consumption bug, the test passes
     Ok(())
 }
 

@@ -18,6 +18,7 @@ use site_builder::{
     site_config::WSResources,
     types::{Routes, VecMap},
 };
+use sui_types::transaction::TransactionDataAPI;
 
 #[allow(dead_code)]
 mod localnode;
@@ -158,15 +159,12 @@ async fn publish_site_with_large_resource_paths_and_routes() -> anyhow::Result<(
 
     // Verify that multiple PTBs were used (byte-size guard triggered splitting).
     let txs = cluster
-        .transaction_blocks_with_functions(&[("site", "new_resource"), ("site", "insert_route")])
+        .transactions_with_functions(&[("site", "new_resource"), ("site", "insert_route")])
         .await?;
-    for (i, tx) in txs.iter().enumerate() {
-        let raw_size = tx.raw_transaction.len();
-        let n_commands = tx.transaction.as_ref().unwrap().data.move_calls().len();
-        println!(
-            "  PTB {i}: digest={}, raw tx size={raw_size} bytes, move calls={n_commands}",
-            tx.digest
-        );
+    for (i, (digest, data)) in txs.iter().enumerate() {
+        let raw_size = bcs::serialized_size(data)?;
+        let n_commands = data.move_calls().len();
+        println!("  PTB {i}: digest={digest}, tx size={raw_size} bytes, move calls={n_commands}");
     }
     let tx_count = txs.len();
     assert!(

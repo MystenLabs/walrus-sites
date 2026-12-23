@@ -12,7 +12,8 @@ use sui_keys::keystore::AccountKeystore;
 use sui_sdk::wallet_context::WalletContext;
 use sui_types::{
     base_types::{ObjectID, ObjectRef, SuiAddress},
-    transaction::{CallArg, ProgrammableTransaction, TransactionData, TransactionDataAPI},
+    gas::GasCostSummary,
+    transaction::{CallArg, ProgrammableTransaction},
     Identifier,
 };
 use tracing::warn;
@@ -419,56 +420,25 @@ impl SiteManager {
         )
     }
 
-    /// Dry runs a PTB using DevInspectTransactionBlock and returns the response
+    /// Simulates a PTB and returns its gas cost, without executing it.
     ///
-    /// It makes sense to use dev_inspect_transaction_block instead of dry_run_transaction_block
-    /// because the latter requires extended validations like signed transactions.
-    /// For our use case we actually need only high level verification and gas cost estimation.
+    /// Returns an error if the simulation cannot be run or if the simulated transaction fails.
+    /// Callers rely on this: they report the returned cost as an estimate without checking the
+    /// execution status themselves.
+    ///
+    /// Currently always fails: the simulation relied on the Sui JSON-RPC API, which Sui removed in
+    /// v1.82. Returning an error (instead of a zero cost) ensures that `--dry-run` stops before
+    /// anything is executed.
+    // TODO(grpc-migration): Implement on top of the gRPC `SimulateTransaction` API.
     pub async fn dry_run_ptb(
         &self,
-        ptb: ProgrammableTransaction,
-        gas_coin: ObjectRef,
-    ) -> Result<sui_sdk::rpc_types::DevInspectResults> {
-        let retry_client = self.sui_client();
-        // Get the current reference gas price
-        let gas_price = retry_client.get_reference_gas_price().await?;
-
-        let tx_data = TransactionData::new_programmable(
-            self.active_address()?,
-            vec![gas_coin],
-            ptb,
-            self.config.gas_budget(),
-            gas_price, // Use actual reference gas price
-        );
-
-        // TODO(grpc-migration): Migrate to gRPC-backed simulate/dev_inspect.
-        // Builds a standalone JSON-RPC client from the wallet's RPC URL.
-        let rpc_url = &self
-            .wallet
-            .config
-            .get_active_env()
-            .context("no default env specified in wallet config")?
-            .rpc;
-        let sui_client = sui_sdk::SuiClientBuilder::default().build(rpc_url).await?;
-        #[allow(deprecated)]
-        let response = sui_client
-            .read_api()
-            .dev_inspect_transaction_block(
-                self.active_address()?,
-                tx_data.into_kind(),
-                Some(gas_price.into()),
-                None, // epoch
-                Some(sui_sdk::rpc_types::DevInspectArgs {
-                    skip_checks: Some(true), // Skip validation checks
-                    gas_sponsor: None,
-                    gas_budget: None,
-                    gas_objects: None,
-                    show_raw_txn_data_and_effects: None,
-                }),
-            )
-            .await?;
-
-        Ok(response)
+        _ptb: ProgrammableTransaction,
+        _gas_coin: ObjectRef,
+    ) -> Result<GasCostSummary> {
+        bail!(
+            "Sui gas estimation is temporarily unavailable: it relied on the Sui JSON-RPC API, \
+            which has been removed. Run the command without `--dry-run` to proceed."
+        )
     }
 
     /// Executes the updates on Sui.
